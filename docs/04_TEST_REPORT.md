@@ -1,6 +1,6 @@
 # Test Raporu
 
-> Taslak. Test Sonuçları ve Bilinen Kısıtlar proje ilerledikçe doldurulacak.
+> Taslak. Test Sonuçları 3. haftada doldurulacak, diğer bölümler proje ilerledikçe güncellenecek.
 
 ## Test Stratejisi
 
@@ -63,4 +63,19 @@ _3. haftada son CI koşusu ve test kapsamı ile doldurulacak._
 
 ## Bilinen Kısıtlar
 
-_Doldurulacak._
+**Uygulama ve canlı ortam**
+
+- **Kalıcı olmayan veri:** Render'ın ücretsiz planında disk kalıcı değildir. SQLite dosyası her
+  deploy'da ve yeniden başlatmada silinir; kullanıcı ve öğün kayıtları kaybolur.
+- **Uyku modu:** Ücretsiz servis bir süre istek almazsa uyur. Sonraki ilk istek yavaş yanıtlanır.
+- **Elle yayınlama:** `main`'e gelen değişiklikler canlıya otomatik çıkmaz, Render panelinden
+  Manual Deploy gerekir. Canlı sürüm `main`'in gerisinde kalabilir.
+- **Kimlik doğrulama yok:** Kullanıcı girişi MVP kapsamı dışındadır, kullanıcılar `id` ile
+  tanımlanır. Bu nedenle uygulamaya gerçek kişisel veri girilmemelidir.
+
+**Test kapsamı**
+
+- **Arayüz:** Otomatik tarayıcı testi yoktur, arayüz elle denenir.
+- **Docker:** İmaj yerelde elle denendi, CI'da henüz derlenmiyor.
+- **Canlı ortam:** Otomatik testler canlı adrese karşı çalışmaz, canlı akış elle kontrol edilir.
+- **Yük:** Performans ve eşzamanlı kullanım test edilmedi.
