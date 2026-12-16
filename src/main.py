@@ -4,10 +4,15 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from src.config import get_settings
+from src.logging_config import register_request_logging, setup_logging
 
 STATIC_DIR = Path(__file__).parent / "static"
 
-app = FastAPI(title=get_settings().app_name)
+settings = get_settings()
+setup_logging(settings.log_level)
+
+app = FastAPI(title=settings.app_name)
+register_request_logging(app)
 
 
 @app.get("/health")
