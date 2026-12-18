@@ -91,3 +91,98 @@ main {
   color: var(--muted);
   font-style: italic;
 }
+
+/* Profil formu */
+.profile-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field label,
+.goal-group legend {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.goal-group input:focus-visible,
+.btn-primary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.goal-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.goal-group legend {
+  margin-bottom: 4px;
+  padding: 0;
+}
+
+.goal-group label {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.goal-group label:has(input:checked) {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.goal-group input {
+  accent-color: var(--primary);
+}
+
+.btn-primary {
+  justify-self: start;
+  padding: 10px 24px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .profile-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
