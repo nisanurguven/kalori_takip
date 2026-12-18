@@ -23,7 +23,53 @@
     <section class="panel" role="tabpanel" id="panel-profil" aria-labelledby="tab-profil">
       <h2>Profil</h2>
       <div class="card">
-        <p class="placeholder">Profil formu buraya gelecek.</p>
+        <form id="profile-form" class="profile-form">
+          <div class="field">
+            <label for="age">Yaş</label>
+            <input type="number" id="age" name="age" inputmode="numeric" required>
+          </div>
+
+          <div class="field">
+            <label for="sex">Cinsiyet</label>
+            <select id="sex" name="sex" required>
+              <option value="">Seçiniz</option>
+              <option value="female">Kadın</option>
+              <option value="male">Erkek</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="weight_kg">Kilo (kg)</label>
+            <input type="number" id="weight_kg" name="weight_kg" step="0.1" inputmode="decimal" required>
+          </div>
+
+          <div class="field">
+            <label for="height_cm">Boy (cm)</label>
+            <input type="number" id="height_cm" name="height_cm" step="0.1" inputmode="decimal" required>
+          </div>
+
+          <div class="field field-wide">
+            <label for="activity_level">Aktivite düzeyi</label>
+            <select id="activity_level" name="activity_level" required>
+              <option value="">Seçiniz</option>
+              <option value="sedentary">Hareketsiz: masa başı iş, egzersiz yok</option>
+              <option value="light">Az hareketli: haftada 1–3 gün hafif egzersiz</option>
+              <option value="moderate">Orta hareketli: haftada 3–5 gün orta egzersiz</option>
+              <option value="active">Çok hareketli: haftada 6–7 gün yoğun egzersiz</option>
+              <option value="very_active">Aşırı hareketli: günde iki antrenman veya bedensel iş</option>
+            </select>
+          </div>
+
+          <fieldset class="field-wide goal-group">
+            <legend>Hedef</legend>
+            <label><input type="radio" name="goal" value="lose" required> Kilo vermek</label>
+            <label><input type="radio" name="goal" value="maintain"> Kilomu korumak</label>
+            <label><input type="radio" name="goal" value="gain"> Kilo almak</label>
+          </fieldset>
+
+          <!-- Doğrulama ve kaydetme eklenince disabled kaldırılacak -->
+          <button type="submit" class="btn-primary field-wide" disabled>Kaydet</button>
+        </form>
       </div>
       <div class="card">
         <h3>Enerji planı</h3>
