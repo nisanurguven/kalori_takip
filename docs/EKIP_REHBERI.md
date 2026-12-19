@@ -53,7 +53,7 @@ Canlı sitenin ana adresi şu an `{"detail":"Not Found"}` döner. Bu normal, hen
 | `src/services/` | Boş paket | K2: `nutrition.py` |
 | `src/static/` | Boş klasör, `/static` adresinden sunulur | K4: HTML, CSS, JS |
 | `data/` | Boş klasör | K3: `foods.json` |
-| `docs/` | Boş klasör | K1, K2, K3, K5: dokümanlar |
+| `docs/` | `01_PRD.md` (K1) ve bu rehber | K1, K2, K3, K5: dokümanlar |
 | `tests/conftest.py` | `client` fixture'ı (FastAPI test istemcisi) | Endpoint testi yazan herkes |
 | `tests/test_health.py`, `tests/test_logging.py` | 5 test | Örnek olarak bakılabilir |
 | `pyproject.toml` | ruff (satır sınırı 100) ve pytest ayarları | Herkes |
@@ -66,7 +66,6 @@ Canlı sitenin ana adresi şu an `{"detail":"Not Found"}` döner. Bu normal, hen
 
 | İş | Nerede |
 |---|---|
-| `docs/01_PRD.md` (K1) | `docs/prd` branch'i, PR #43, K2'nin incelemesini bekliyor |
 | `docs/04_TEST_REPORT.md` (K5) | `docs/test-report` branch'i; Test Sonuçları 3. haftada dolacak |
 
 ### Henüz hiç yazılmamış olanlar
@@ -199,7 +198,6 @@ tarafın satırlarını da koru.
 - #6, #7, #8, #17, #18, #19, #34 ve #35 numaralı issue'lar kimseye atanmamış, K3'e ata. K3
   atanamıyorsa repo davetini kabul etmemiş olabilir.
 - #13: Settings → Branches → `main` kuralına `test` adlı status check'i zorunlu olarak ekle. CI hazır.
-- PR #43'ün (PRD) K2 tarafından incelenmesini sağla.
 
 **Kullanacakların**
 - `AGENTS.md` (#12) için bu dosyanın 1., 3. ve 5. bölümleri.
@@ -213,8 +211,8 @@ tarafın satırlarını da koru.
 
 **İlk görev:** #4, `feature/energy-calculations`. Veritabanı gerekmez.
 - `src/services/nutrition.py` ve `tests/test_nutrition.py` (en az 5 test).
-- Formüller, aktivite katsayıları ve makro oranları (%50 karbonhidrat, %25 protein, %25 yağ) PR
-  #43'teki PRD'de. Oradaki örneği test olarak kullanabilirsin: 25 yaş, 60 kg, 165 cm, orta
+- Formüller, aktivite katsayıları ve makro oranları (%50 karbonhidrat, %25 protein, %25 yağ)
+  `docs/01_PRD.md` içinde. Oradaki örneği test olarak kullanabilirsin: 25 yaş, 60 kg, 165 cm, orta
   hareketli kadın → BMR 1345,25, TDEE yaklaşık 2085 kcal.
 
 **Sonra:** #5 (`docs/02_ARCHITECTURE.md`), #14, #15, #16, #32, #33.
@@ -222,7 +220,7 @@ tarafın satırlarını da koru.
 **Bil**
 - 500 hataları hazır. #15'te sana 422 yerine 400 dönen handler ve Türkçe mesajlar kalıyor. Hata
   biçimi: `{"detail": "mesaj"}`
-- K1'in PR'larını sen incelersin. Şu an #43 seni bekliyor.
+- K1'in PR'larını sen incelersin.
 
 ### K3: Veritabanı & Besin Verisi (@belyan25)
 
