@@ -110,7 +110,7 @@ Tüm hatalar aynı biçimde döner:
 {"detail": "Besin bulunamadı."}
 ```
 
-FastAPI doğrulama hatalarında varsayılan olarak 422 döner; bunu 400'e çeviren handler #15'te eklenecektir.
+FastAPI doğrulama hatalarında varsayılan olarak 422 döner; `src/api/errors.py` bunu 400'e ve Türkçe mesaja çevirir.
 
 ## Mimari Kararlar (ADR)
 
