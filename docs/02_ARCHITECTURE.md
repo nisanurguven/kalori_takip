@@ -1,7 +1,8 @@
 # Mimari Doküman — Kalori Takip
 
-> **Durum:** Taslak. Şu an `main` dalında yalnızca `/health`, ayarlar ve loglama var; veritabanı,
-> `/api/...` endpoint'leri ve arayüz geliştirme aşamasında. Gereksinimler: [01_PRD.md](01_PRD.md).
+> **Durum:** Taslak. Şu an `main` dalında `/health`, ayarlar, loglama, enerji hesapları
+> (`src/services/nutrition.py`) ve 400 + Türkçe hata mesajları (`src/api/errors.py`) var. Veritabanı,
+> besin/öğün/profil endpoint'leri ve arayüz geliştirme aşamasında. Gereksinimler: [01_PRD.md](01_PRD.md).
 
 ## Sistem Mimarisi
 
@@ -50,7 +51,8 @@ kalori_takip/
 └── requirements.txt           # Sürümü sabit bağımlılıklar
 ```
 
-`src/api`, `src/services`, `src/static` ve `data` şu an boştur; ilgili görevlerle dolacaktır.
+`src/services` altında enerji hesapları (`nutrition.py`), `src/api` altında hata yönetimi (`errors.py`)
+bulunur. Endpoint dosyaları, `src/static` ve `data` ilgili görevlerle dolacaktır.
 Temel kural: endpoint dosyaları yalnızca istek ve yanıtla ilgilenir, hesaplamalar `src/services` altında durur.
 
 ### Hesaplama Akışı
@@ -75,6 +77,10 @@ hedef ≈ 2085,1 kcal → protein 130,3 g, karbonhidrat 260,6 g, yağ 57,9 g.
 
 - Ara değerler yuvarlanmadan aktarılır; yalnızca sonuçlar 1 ondalığa yuvarlanır.
 - Geçersiz girdide `ValueError` fırlatılır; API katmanı bunu 400'e çevirecektir.
+
+## Veritabanı Şeması (ERD)
+
+K3 tarafından eklenecek
 
 ## API Özeti
 
@@ -105,10 +111,6 @@ Tüm hatalar aynı biçimde döner:
 ```
 
 FastAPI doğrulama hatalarında varsayılan olarak 422 döner; bunu 400'e çeviren handler #15'te eklenecektir.
-
-## Veritabanı Şeması (ERD)
-
-K3 tarafından eklenecek
 
 ## Mimari Kararlar (ADR)
 
