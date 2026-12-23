@@ -3,6 +3,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from src.api.errors import register_error_handlers
 from src.config import get_settings
 from src.logging_config import register_request_logging, setup_logging
 
@@ -13,6 +14,7 @@ setup_logging(settings.log_level)
 
 app = FastAPI(title=settings.app_name)
 register_request_logging(app)
+register_error_handlers(app)
 
 
 @app.get("/health")
