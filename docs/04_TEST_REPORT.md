@@ -21,8 +21,10 @@ başarılı ve bir hata senaryosu test edilir.
 **Test verisi:** Veritabanı kullanan testler, geliştirme verisinden ayrı bir veritabanında
 çalışacak (pytest fixture).
 
-**Sürekli entegrasyon:** GitHub Actions her push ve PR'da `ruff check` ve `pytest` çalıştırır
-(`.github/workflows/ci.yml`).
+**Sürekli entegrasyon:** GitHub Actions her push ve PR'da iki iş çalıştırır (`.github/workflows/ci.yml`):
+
+- `test`: `ruff check .` ve `pytest --cov` (test kapsamı `src/` için ölçülür).
+- `docker`: imajı derler, konteyneri başlatır ve `/health` yanıtını kontrol eder.
 
 ## Çalıştırma Komutları
 
@@ -47,6 +49,8 @@ python3 -m venv .venv
 ```
 
 Tek bir test dosyası için komutun sonuna dosya yolu eklenir: `python -m pytest tests/test_health.py -v`
+
+Test kapsamını görmek için: `python -m pytest --cov` (satır ve dal kapsamı, eksik satırlarla birlikte).
 
 Docker imajını kontrol etmek için:
 
@@ -76,6 +80,5 @@ _3. haftada son CI koşusu ve test kapsamı ile doldurulacak._
 **Test kapsamı**
 
 - **Arayüz:** Otomatik tarayıcı testi yoktur, arayüz elle denenir.
-- **Docker:** İmaj yerelde elle denendi, CI'da henüz derlenmiyor.
 - **Canlı ortam:** Otomatik testler canlı adrese karşı çalışmaz, canlı akış elle kontrol edilir.
 - **Yük:** Performans ve eşzamanlı kullanım test edilmedi.
