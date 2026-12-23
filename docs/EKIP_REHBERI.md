@@ -58,7 +58,7 @@ Canlı sitenin ana adresi şu an `{"detail":"Not Found"}` döner. Bu normal, hen
 | `tests/test_health.py`, `tests/test_logging.py` | 5 test | Örnek olarak bakılabilir |
 | `pyproject.toml` | ruff (satır sınırı 100) ve pytest ayarları | Herkes |
 | `requirements.txt` | Sürümü sabit bağımlılıklar, SQLAlchemy dahil | Herkes |
-| `.github/workflows/ci.yml` | Her push ve PR'da `ruff check` + `pytest` | Kendiliğinden çalışır |
+| `.github/workflows/ci.yml` | Her push ve PR'da `ruff check`, `pytest` (kapsam raporuyla) ve Docker build | Kendiliğinden çalışır |
 | `Dockerfile`, `.dockerignore` | Docker imajı | K1 README'de anlatır |
 | `.env.example` | Örnek ayarlar | İstenirse `.env` olarak kopyalanır |
 
