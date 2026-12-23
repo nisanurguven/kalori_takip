@@ -258,10 +258,11 @@ tarafın satırlarını da koru.
 
 ### K5: DevOps & Test (@Yasin-Dikbas)
 
-**Biten:** #1 iskelet, #2 CI, #3 Docker, #23 Render, #24 loglama. #40 test raporu taslak hâlinde.
+**Biten:** #1 iskelet, #2 CI, #3 Docker, #23 Render, #24 loglama, #39 test kapsamı ve CI'da Docker
+build. #40 test raporu taslak hâlinde.
 
-**Bekleyen:** #25 entegrasyon testi (modelleri ve API'leri bekliyor), #39 test kapsamı ve CI'da
-Docker build, #40'ın sonuç bölümü, #41 son deploy.
+**Bekleyen:** #25 entegrasyon testi (modelleri ve API'leri bekliyor), #40'ın sonuç bölümü, #41 son
+deploy.
 
 ## 9. Canlı ortam hakkında
 
