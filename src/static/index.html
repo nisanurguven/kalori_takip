@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalori Takip</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Kalori Takip</h1>
+    <nav class="tabs" role="tablist" aria-label="Bölümler">
+      <button class="tab" role="tab" id="tab-profil" aria-controls="panel-profil"
+              aria-selected="true" data-tab="profil">Profil</button>
+      <button class="tab" role="tab" id="tab-bugun" aria-controls="panel-bugun"
+              aria-selected="false" tabindex="-1" data-tab="bugun">Bugün</button>
+      <button class="tab" role="tab" id="tab-haftalik" aria-controls="panel-haftalik"
+              aria-selected="false" tabindex="-1" data-tab="haftalik">Haftalık</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel" role="tabpanel" id="panel-profil" aria-labelledby="tab-profil">
+      <h2>Profil</h2>
+      <div class="card">
+        <p class="placeholder">Profil formu buraya gelecek.</p>
+      </div>
+      <div class="card">
+        <h3>Enerji planı</h3>
+        <p class="placeholder">BMR, TDEE ve makro hedefleri burada görünecek.</p>
+      </div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="panel-bugun" aria-labelledby="tab-bugun" hidden>
+      <h2>Bugün</h2>
+      <div class="card">
+        <h3>Besin ekle</h3>
+        <p class="placeholder">Besin arama ve öğüne ekleme buraya gelecek.</p>
+      </div>
+      <div class="card">
+        <h3>Öğünler</h3>
+        <p class="placeholder">Bugün eklenen öğünler burada listelenecek.</p>
+      </div>
+      <div class="card">
+        <h3>Günlük özet</h3>
+        <p class="placeholder">Makro pasta grafiği ve kalori çubuğu burada olacak.</p>
+      </div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="panel-haftalik" aria-labelledby="tab-haftalik" hidden>
+      <h2>Haftalık</h2>
+      <div class="card">
+        <p class="placeholder">Son 7 günün kalori grafiği burada olacak.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
