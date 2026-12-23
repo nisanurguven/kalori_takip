@@ -3,7 +3,7 @@
 > **Durum:** Taslak. Şu an `main` dalında yalnızca `/health`, ayarlar ve loglama var; veritabanı,
 > `/api/...` endpoint'leri ve arayüz geliştirme aşamasında. Gereksinimler: [01_PRD.md](01_PRD.md).
 
-## 1. Sistem Genel Bakış
+## Sistem Mimarisi
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,7 @@ flowchart LR
 - **CI:** Her push ve PR'da `ruff check .` ve `pytest` çalışır. CI deploy yapmaz.
 - **Canlı ortam:** Docker imajı Render'da çalışır. Deploy, Render panelinden elle başlatılır.
 
-## 2. Klasör Yapısı
+### Klasör Yapısı
 
 ```text
 kalori_takip/
@@ -42,7 +42,7 @@ kalori_takip/
 │   ├── config.py              # Ayarlar (.env)
 │   ├── logging_config.py      # İstek logları ve 500 yanıtı
 │   ├── api/                   # Endpoint'ler (router'lar)
-│   ├── services/              # İş mantığı (nutrition.py, PR #49)
+│   ├── services/              # İş mantığı (nutrition.py)
 │   └── static/                # Arayüz dosyaları
 ├── tests/                     # pytest testleri
 ├── Dockerfile
@@ -53,9 +53,9 @@ kalori_takip/
 `src/api`, `src/services`, `src/static` ve `data` şu an boştur; ilgili görevlerle dolacaktır.
 Temel kural: endpoint dosyaları yalnızca istek ve yanıtla ilgilenir, hesaplamalar `src/services` altında durur.
 
-## 3. Hesaplama Akışı
+### Hesaplama Akışı
 
-Hesaplar `src/services/nutrition.py` dosyasındadır (PR #49). Fonksiyonlar veritabanından ve
+Hesaplar `src/services/nutrition.py` dosyasındadır. Fonksiyonlar veritabanından ve
 FastAPI'den bağımsızdır; `build_energy_plan` hepsini sırayla çağırır.
 
 ```mermaid
@@ -76,7 +76,9 @@ hedef ≈ 2085,1 kcal → protein 130,3 g, karbonhidrat 260,6 g, yağ 57,9 g.
 - Ara değerler yuvarlanmadan aktarılır; yalnızca sonuçlar 1 ondalığa yuvarlanır.
 - Geçersiz girdide `ValueError` fırlatılır; API katmanı bunu 400'e çevirecektir.
 
-## 4. API Özeti (Taslak)
+## API Özeti
+
+Bu tablo taslaktır; endpoint'ler geliştirildikçe güncellenecektir.
 
 | Metot | Yol | Açıklama | Başarı kodu | Hata kodları | Sahibi |
 |---|---|---|---|---|---|
@@ -104,11 +106,11 @@ Tüm hatalar aynı biçimde döner:
 
 FastAPI doğrulama hatalarında varsayılan olarak 422 döner; bunu 400'e çeviren handler #15'te eklenecektir.
 
-## 5. Veritabanı Şeması (ERD)
+## Veritabanı Şeması (ERD)
 
 K3 tarafından eklenecek
 
-## 6. Mimari Kararlar
+## Mimari Kararlar (ADR)
 
 ### ADR-01: Neden FastAPI?
 
