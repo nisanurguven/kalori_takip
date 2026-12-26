@@ -130,6 +130,16 @@ def test_bmr_rejects_non_positive_values(weight_kg, height_cm, age):
         calculate_bmr(weight_kg, height_cm, age, "female")
 
 
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf")])
+@pytest.mark.parametrize(
+    ("field", "label"), [("weight_kg", "kilo"), ("height_cm", "boy"), ("age", "yaş")]
+)
+def test_bmr_rejects_nan_and_infinite_values(field, label, value):
+    profile = {"weight_kg": 60, "height_cm": 165, "age": 25, "sex": "female", field: value}
+    with pytest.raises(ValueError, match=f"Geçersiz {label}"):
+        calculate_bmr(**profile)
+
+
 def test_bmr_rejects_unknown_sex():
     with pytest.raises(ValueError, match="Geçersiz cinsiyet"):
         calculate_bmr(60, 165, 25, "kadın")

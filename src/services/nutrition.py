@@ -3,6 +3,8 @@
 Formüller ve oranlar PRD'deki (docs/01_PRD.md) değerlerle aynıdır.
 """
 
+import math
+
 # Mifflin-St Jeor katsayıları
 BMR_WEIGHT_FACTOR = 10.0
 BMR_HEIGHT_FACTOR = 6.25
@@ -31,9 +33,11 @@ FAT_KCAL_PER_G = 9.0
 
 
 def _require_positive(value: float, name: str) -> None:
-    """Değer 0'dan büyük değilse ValueError fırlatır."""
+    """Değer 0'dan büyük ve sonlu bir sayı değilse ValueError fırlatır."""
     if isinstance(value, bool) or not isinstance(value, int | float) or value <= 0:
         raise ValueError(f"Geçersiz {name}: {value!r}. Değer 0'dan büyük olmalıdır.")
+    if not math.isfinite(value):
+        raise ValueError(f"Geçersiz {name}: {value!r}. Değer sonlu bir sayı olmalıdır.")
 
 
 def _require_choice(value: str, options: dict[str, float], name: str) -> None:
