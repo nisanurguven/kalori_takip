@@ -158,3 +158,32 @@ bilgisayarında ek kurulum yapmadan çalıştırabilmesi ve canlı ortamın ücr
 - (−) Aynı anda tek yazma işlemi yapılabilir; bu ölçekte sorun beklenmez.
 - (−) `lower()` ve `LIKE`, Türkçe harflerde (İ, Ş, Ğ) büyük-küçük harf eşleştirmez; arama için
   adın sadeleştirilmiş hâli Python ile karşılaştırılmalıdır.
+
+### ADR-03: Neden 422 yerine 400 ve Türkçe hata mesajı?
+
+**Bağlam:** FastAPI, geçersiz girdide varsayılan olarak 422 ve İngilizce, liste biçiminde bir `detail`
+döner. PRD ise 400 ve anlaşılır bir Türkçe mesaj istiyor. Arayüzün mesajı ayrıca işlemeden kullanıcıya
+gösterebilmesi ve tüm hataların aynı biçimde (`{"detail": "..."}`) dönmesi gerekiyor.
+
+**Karar:** `src/api/errors.py` içindeki tek bir handler, `RequestValidationError` hatalarını yakalar ve
+400 ile tek satırlık Türkçe `detail` döner. `src/main.py` handler'ı `register_error_handlers(app)` ile
+kaydeder. Örnek: `{"detail": "kilo 0'dan büyük olmalıdır."}`
+
+**Alternatifler:**
+
+- **Varsayılan 422'yi korumak:** Ek kod gerektirmez; ancak PRD'ye uymaz ve İngilizce hata listesini
+  Türkçeye çevirme işi arayüze kalır.
+- **Her endpoint'te elle doğrulama:** Mesajlar tam denetlenir; ancak aynı kod tekrarlanır ve üç kişinin
+  yazdığı endpoint'lerde mesajlar zamanla farklılaşır.
+
+**Sonuçlar:**
+
+- (+) Endpoint'ler yalnızca Pydantic kurallarını yazar; 400 ve Türkçe mesaj kendiliğinden gelir.
+- (+) Birden fazla hata tek metinde birleşir; arayüz `detail` alanını doğrudan gösterebilir.
+- (+) Davranış `tests/test_errors.py` ile korunur (negatif kilo, eksik alan, bozuk JSON vb.).
+- (−) Yeni alanların Türkçe adı `FIELD_NAMES` sözlüğüne eklenmelidir; eklenmezse mesajda İngilizce alan
+  adı görünür. Karşılığı yazılmamış hata türlerinde genel "geçersiz" mesajı döner.
+- (−) Hatalar tek metin olduğu için arayüz, hangi alanın hatalı olduğunu ayrı bir bilgi olarak alamaz.
+- (−) `/docs` sayfası varsayılan 422 yanıtını göstermeye devam eder; 400 ayrıca belirtilmelidir.
+- (−) Handler yalnızca istek doğrulama hatalarını yakalar; servislerin fırlattığı `ValueError` ayrıca
+  400'e çevrilmelidir.
