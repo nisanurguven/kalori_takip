@@ -80,7 +80,50 @@ hedef ≈ 2085,1 kcal → protein 130,3 g, karbonhidrat 260,6 g, yağ 57,9 g.
 
 ## Veritabanı Şeması (ERD)
 
-K3 tarafından eklenecek
+Modeller `src/models.py`, bağlantı `src/database.py` dosyasındadır. Tablolar uygulama açılırken
+`init_db()` ile oluşturulur.
+
+```mermaid
+erDiagram
+    users ||--o{ meal_entries : "ekler"
+    foods ||--o{ meal_entries : "kullanılır"
+
+    users {
+        int id PK
+        int age
+        string sex
+        float weight_kg
+        float height_cm
+        string activity_level
+        string goal
+        datetime created_at
+    }
+    foods {
+        int id PK
+        string name UK
+        float kcal
+        float protein_g
+        float carbs_g
+        float fat_g
+    }
+    meal_entries {
+        int id PK
+        int user_id FK
+        int food_id FK
+        float grams
+        string meal_type
+        date date
+    }
+```
+
+| Tablo | Model | Açıklama |
+|---|---|---|
+| `users` | `User` | Kullanıcı profili; enerji hesaplarının girdileri. `created_at` UTC olarak kendiliğinden yazılır |
+| `foods` | `Food` | Besinlerin 100 g için kalori ve makro değerleri; `name` benzersizdir |
+| `meal_entries` | `MealEntry` | Kullanıcının belirli bir tarih ve öğünde yediği besin ve gramajı |
+
+- Bir kullanıcının ve bir besinin birden fazla öğün kaydı olabilir; her kayıt tek kullanıcıya ve tek besine bağlıdır.
+- Tüm alanlar zorunludur. Olmayan kullanıcı veya besine bağlı kayıt reddedilir (`PRAGMA foreign_keys=ON`).
 
 ## API Özeti
 
