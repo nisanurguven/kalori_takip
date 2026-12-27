@@ -13,9 +13,12 @@ from src.seed import FOODS_PATH, seed_foods
 def test_food_data():
     foods = json.loads(FOODS_PATH.read_text(encoding="utf-8"))
     by_name = {food["name"]: food for food in foods}
-    assert len(by_name) == len(foods) >= 100
+    assert len(by_name) == len(foods)
+    assert 150 <= len(foods) <= 200
     for food in foods:
         assert food["name"].strip()
+        if "fiber_g" in food:
+            assert math.isfinite(food["fiber_g"]) and 0 <= food["fiber_g"] <= 100
         for field in ("kcal", "protein_g", "carbs_g", "fat_g"):
             value = food[field]
             assert math.isfinite(value) and value >= 0
@@ -42,3 +45,11 @@ def test_seed_restores_missing_food_without_duplicates():
         assert current.keys() == original.keys() | {"Menemen"}
         assert original.items() <= current.items()
     engine.dispose()
+
+
+def test_energy_matches_macros():
+    foods = json.loads(FOODS_PATH.read_text(encoding="utf-8"))
+    for food in foods:
+        energy = 4 * (food["protein_g"] + food["carbs_g"]) + 9 * food["fat_g"]
+        energy += 2 * food.get("fiber_g", 0)
+        assert energy == pytest.approx(food["kcal"], rel=0.15), food["name"]

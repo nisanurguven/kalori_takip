@@ -15,3 +15,8 @@ Uygulama açılışta eksik besinleri ada göre ekler. Mevcut kayıtların kimli
 Çevrimiçi gösterimde [kaynak bağlantısını](https://turkomp.tarimorman.gov.tr/) görünür
 ve tıklanabilir biçimde sunun. [TürKomp veri kullanım koşulları](https://turkomp.tarimorman.gov.tr/useofdata)
 ticari olmayan paylaşımı ve ticari kullanım şartlarını açıklar.
+
+Enerji kontrolünde protein ve karbonhidrat için 4, yağ için 9 kcal/g kullanılır.
+TürKomp karbonhidratı diyet lifinden ayrı raporlar. Bu nedenle varsa toplam diyet
+lifi (`fiber_g`) için 2 kcal/g eklenir. Lif değeri bulunmayan kayıtlarda yalnızca
+üç makro hesaba katılır. Test, bildirilen enerjiye göre en fazla %15 sapma kabul eder.
