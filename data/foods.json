@@ -1,0 +1,1555 @@
+[
+  {
+    "name": "Yoğurt, kaymaklı",
+    "kcal": 77.0,
+    "protein_g": 4.91,
+    "carbs_g": 2.93,
+    "fat_g": 5.02,
+    "source": "https://turkomp.tarimorman.gov.tr/food-yogurt-kaymakli-2"
+  },
+  {
+    "name": "Yoğurt, homojenize, yarım yağlı (% 2 > süt yağı ≥ % 1.5)",
+    "kcal": 49.0,
+    "protein_g": 4.27,
+    "carbs_g": 3.91,
+    "fat_g": 1.76,
+    "source": "https://turkomp.tarimorman.gov.tr/food-yogurt-homojenize-yarim-yagli--2--sut-yagi---1-5-3"
+  },
+  {
+    "name": "Yoğurt, homojenize, tam yağlı (süt yağı ≥ % 3.8)",
+    "kcal": 69.0,
+    "protein_g": 4.53,
+    "carbs_g": 4.24,
+    "fat_g": 3.8,
+    "source": "https://turkomp.tarimorman.gov.tr/food-yogurt-homojenize-tam-yagli-sut-yagi---3-8-4"
+  },
+  {
+    "name": "Kaymak, pastörize (süt yağı ≥ % 60)",
+    "kcal": 585.0,
+    "protein_g": 0.96,
+    "carbs_g": 3.31,
+    "fat_g": 63.1,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kaymak-pastorize-sut-yagi---60-5"
+  },
+  {
+    "name": "Yoğurt, manda sütü",
+    "kcal": 112.0,
+    "protein_g": 4.82,
+    "carbs_g": 4.65,
+    "fat_g": 8.21,
+    "source": "https://turkomp.tarimorman.gov.tr/food-yogurt-manda-sutu-6"
+  },
+  {
+    "name": "Peynir, beyaz, tam yağlı (yağ, kuru maddede > % 45)",
+    "kcal": 309.0,
+    "protein_g": 16.01,
+    "carbs_g": 8.21,
+    "fat_g": 23.55,
+    "source": "https://turkomp.tarimorman.gov.tr/food-peynir-beyaz-tam-yagli-yag-kuru-maddede---45-8"
+  },
+  {
+    "name": "Peynir, beyaz, yarım yağlı (yağ, kuru maddede > % 20)",
+    "kcal": 202.0,
+    "protein_g": 15.57,
+    "carbs_g": 12.18,
+    "fat_g": 10.12,
+    "source": "https://turkomp.tarimorman.gov.tr/food-peynir-beyaz-yarim-yagli-yag-kuru-maddede---20-9"
+  },
+  {
+    "name": "Peynir, kaşar, olgunlaştırılmamış (taze)",
+    "kcal": 353.0,
+    "protein_g": 26.99,
+    "carbs_g": 2.56,
+    "fat_g": 26.06,
+    "source": "https://turkomp.tarimorman.gov.tr/food-peynir-kasar-olgunlastirilmamis-taze-11"
+  },
+  {
+    "name": "Peynir, kaşar, olgunlaştırılmış (eski)",
+    "kcal": 381.0,
+    "protein_g": 26.03,
+    "carbs_g": 3.14,
+    "fat_g": 29.4,
+    "source": "https://turkomp.tarimorman.gov.tr/food-peynir-kasar-olgunlastirilmis-eski-12"
+  },
+  {
+    "name": "Peynir, keçi",
+    "kcal": 279.0,
+    "protein_g": 17.86,
+    "carbs_g": 7.69,
+    "fat_g": 19.64,
+    "source": "https://turkomp.tarimorman.gov.tr/food-peynir-keci-13"
+  },
+  {
+    "name": "Peynir, koyun",
+    "kcal": 269.0,
+    "protein_g": 18.76,
+    "carbs_g": 7.87,
+    "fat_g": 18.08,
+    "source": "https://turkomp.tarimorman.gov.tr/food-peynir-koyun-14"
+  },
+  {
+    "name": "Süt, pastörize, tam yağlı (100 ml' de 3 g süt yağı)",
+    "kcal": 61.0,
+    "protein_g": 3.32,
+    "carbs_g": 5.09,
+    "fat_g": 3.04,
+    "source": "https://turkomp.tarimorman.gov.tr/food-sut-pastorize-tam-yagli-100-ml-de-3-g-sut-yagi-16"
+  },
+  {
+    "name": "Süt, keçi",
+    "kcal": 71.0,
+    "protein_g": 3.55,
+    "carbs_g": 4.4,
+    "fat_g": 4.32,
+    "source": "https://turkomp.tarimorman.gov.tr/food-sut-keci-21"
+  },
+  {
+    "name": "Süt, koyun",
+    "kcal": 89.0,
+    "protein_g": 5.49,
+    "carbs_g": 4.51,
+    "fat_g": 5.4,
+    "source": "https://turkomp.tarimorman.gov.tr/food-sut-koyun-22"
+  },
+  {
+    "name": "Tereyağı, kahvaltılık, pastörize (süt yağı ≥ % 82)",
+    "kcal": 753.0,
+    "protein_g": 0.19,
+    "carbs_g": 0.85,
+    "fat_g": 83.22,
+    "source": "https://turkomp.tarimorman.gov.tr/food-tereyagi-kahvaltilik-pastorize-sut-yagi---82-25"
+  },
+  {
+    "name": "Yumurta, tavuk, tam",
+    "kcal": 140.0,
+    "protein_g": 13.13,
+    "carbs_g": 0.0,
+    "fat_g": 9.69,
+    "source": "https://turkomp.tarimorman.gov.tr/food-yumurta-tavuk-tam-26"
+  },
+  {
+    "name": "Yumurta, tavuk, sarı",
+    "kcal": 308.0,
+    "protein_g": 14.75,
+    "carbs_g": 0.0,
+    "fat_g": 27.62,
+    "source": "https://turkomp.tarimorman.gov.tr/food-yumurta-tavuk-sari-27"
+  },
+  {
+    "name": "Yumurta, tavuk, beyaz (ak)",
+    "kcal": 45.0,
+    "protein_g": 11.18,
+    "carbs_g": 0.0,
+    "fat_g": 0.01,
+    "source": "https://turkomp.tarimorman.gov.tr/food-yumurta-tavuk-beyaz-ak-28"
+  },
+  {
+    "name": "Yumurta, bıldırcın, tam",
+    "kcal": 171.0,
+    "protein_g": 13.38,
+    "carbs_g": 0.0,
+    "fat_g": 13.04,
+    "source": "https://turkomp.tarimorman.gov.tr/food-yumurta-bildircin-tam-29"
+  },
+  {
+    "name": "Dana eti, bonfile",
+    "kcal": 149.0,
+    "protein_g": 20.81,
+    "carbs_g": 0.0,
+    "fat_g": 7.27,
+    "source": "https://turkomp.tarimorman.gov.tr/food-dana-eti-bonfile-41"
+  },
+  {
+    "name": "Dana eti, kontrfile",
+    "kcal": 147.0,
+    "protein_g": 20.08,
+    "carbs_g": 0.0,
+    "fat_g": 7.38,
+    "source": "https://turkomp.tarimorman.gov.tr/food-dana-eti-kontrfile-42"
+  },
+  {
+    "name": "Dana eti, but",
+    "kcal": 125.0,
+    "protein_g": 20.99,
+    "carbs_g": 0.0,
+    "fat_g": 4.59,
+    "source": "https://turkomp.tarimorman.gov.tr/food-dana-eti-but-45"
+  },
+  {
+    "name": "Kuzu eti, but",
+    "kcal": 122.0,
+    "protein_g": 19.3,
+    "carbs_g": 0.0,
+    "fat_g": 4.95,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kuzu-eti-but-51"
+  },
+  {
+    "name": "Hindi eti, göğüs fileto, derisiz",
+    "kcal": 116.0,
+    "protein_g": 21.27,
+    "carbs_g": 0.0,
+    "fat_g": 3.46,
+    "source": "https://turkomp.tarimorman.gov.tr/food-hindi-eti-gogus-fileto-derisiz-62"
+  },
+  {
+    "name": "Piliç eti, göğüs, derisiz",
+    "kcal": 121.0,
+    "protein_g": 21.7,
+    "carbs_g": 0.0,
+    "fat_g": 3.78,
+    "source": "https://turkomp.tarimorman.gov.tr/food-pilic-eti-gogus-derisiz-64"
+  },
+  {
+    "name": "Piliç eti, but",
+    "kcal": 212.0,
+    "protein_g": 24.04,
+    "carbs_g": 0.0,
+    "fat_g": 12.82,
+    "source": "https://turkomp.tarimorman.gov.tr/food-pilic-eti-but-65"
+  },
+  {
+    "name": "Piliç eti, kanat",
+    "kcal": 173.0,
+    "protein_g": 20.3,
+    "carbs_g": 0.0,
+    "fat_g": 10.15,
+    "source": "https://turkomp.tarimorman.gov.tr/food-pilic-eti-kanat-66"
+  },
+  {
+    "name": "Yenilebilir sakatat, dana karaciğer",
+    "kcal": 141.0,
+    "protein_g": 21.39,
+    "carbs_g": 0.0,
+    "fat_g": 6.2,
+    "source": "https://turkomp.tarimorman.gov.tr/food-yenilebilir-sakatat-dana-karaciger-71"
+  },
+  {
+    "name": "Hamsi",
+    "kcal": 197.0,
+    "protein_g": 16.95,
+    "carbs_g": 0.0,
+    "fat_g": 14.36,
+    "source": "https://turkomp.tarimorman.gov.tr/food-hamsi-81"
+  },
+  {
+    "name": "İstavrit",
+    "kcal": 156.0,
+    "protein_g": 18.62,
+    "carbs_g": 0.0,
+    "fat_g": 9.08,
+    "source": "https://turkomp.tarimorman.gov.tr/food-istavrit-83"
+  },
+  {
+    "name": "Palamut",
+    "kcal": 216.0,
+    "protein_g": 20.16,
+    "carbs_g": 0.0,
+    "fat_g": 15.07,
+    "source": "https://turkomp.tarimorman.gov.tr/food-palamut-84"
+  },
+  {
+    "name": "Levrek, yetiştirme",
+    "kcal": 128.0,
+    "protein_g": 19.48,
+    "carbs_g": 0.0,
+    "fat_g": 5.55,
+    "source": "https://turkomp.tarimorman.gov.tr/food-levrek-yetistirme-85"
+  },
+  {
+    "name": "Lüfer",
+    "kcal": 215.0,
+    "protein_g": 17.6,
+    "carbs_g": 0.0,
+    "fat_g": 16.11,
+    "source": "https://turkomp.tarimorman.gov.tr/food-lufer-88"
+  },
+  {
+    "name": "Mezgit",
+    "kcal": 70.0,
+    "protein_g": 15.27,
+    "carbs_g": 0.0,
+    "fat_g": 0.97,
+    "source": "https://turkomp.tarimorman.gov.tr/food-mezgit-90"
+  },
+  {
+    "name": "Midye, Akdeniz, kara midye",
+    "kcal": 66.0,
+    "protein_g": 13.09,
+    "carbs_g": 0.0,
+    "fat_g": 1.53,
+    "source": "https://turkomp.tarimorman.gov.tr/food-midye-akdeniz-kara-midye-95"
+  },
+  {
+    "name": "Ton balığı, konserve, ayçiçek yağında",
+    "kcal": 173.0,
+    "protein_g": 20.81,
+    "carbs_g": 0.0,
+    "fat_g": 10.02,
+    "source": "https://turkomp.tarimorman.gov.tr/food-ton-baligi-konserve-aycicek-yaginda-99"
+  },
+  {
+    "name": "Ayçiçek yağı",
+    "kcal": 900.0,
+    "protein_g": 0.0,
+    "carbs_g": 0.0,
+    "fat_g": 100.0,
+    "source": "https://turkomp.tarimorman.gov.tr/food-aycicek-yagi-101"
+  },
+  {
+    "name": "Zeytinyağı, sızma",
+    "kcal": 900.0,
+    "protein_g": 0.0,
+    "carbs_g": 0.0,
+    "fat_g": 100.0,
+    "source": "https://turkomp.tarimorman.gov.tr/food-zeytinyagi-sizma-103"
+  },
+  {
+    "name": "Ekmek, çavdar",
+    "kcal": 254.0,
+    "protein_g": 10.01,
+    "carbs_g": 44.45,
+    "fat_g": 2.79,
+    "source": "https://turkomp.tarimorman.gov.tr/food-ekmek-cavdar-124"
+  },
+  {
+    "name": "Ekmek, beyaz",
+    "kcal": 276.0,
+    "protein_g": 9.41,
+    "carbs_g": 50.13,
+    "fat_g": 3.22,
+    "source": "https://turkomp.tarimorman.gov.tr/food-ekmek-beyaz-126"
+  },
+  {
+    "name": "Ekmek, kepekli",
+    "kcal": 246.0,
+    "protein_g": 10.47,
+    "carbs_g": 38.61,
+    "fat_g": 3.4,
+    "source": "https://turkomp.tarimorman.gov.tr/food-ekmek-kepekli-127"
+  },
+  {
+    "name": "Ekmek, tam buğday unlu",
+    "kcal": 258.0,
+    "protein_g": 10.79,
+    "carbs_g": 43.66,
+    "fat_g": 3.35,
+    "source": "https://turkomp.tarimorman.gov.tr/food-ekmek-tam-bugday-unlu-128"
+  },
+  {
+    "name": "Buğday, un, ekmeklik, tip 550 (kül, kuru maddede ≤ % 0.55)",
+    "kcal": 350.0,
+    "protein_g": 10.66,
+    "carbs_g": 71.76,
+    "fat_g": 1.44,
+    "source": "https://turkomp.tarimorman.gov.tr/food-bugday-un-ekmeklik-tip-550-kul-kuru-maddede---0-55-129"
+  },
+  {
+    "name": "Makarna, sade, yumurtasız, kuru",
+    "kcal": 356.0,
+    "protein_g": 8.44,
+    "carbs_g": 74.36,
+    "fat_g": 1.85,
+    "source": "https://turkomp.tarimorman.gov.tr/food-makarna-sade-yumurtasiz-kuru-132"
+  },
+  {
+    "name": "Ekmek, mısır",
+    "kcal": 250.0,
+    "protein_g": 5.01,
+    "carbs_g": 51.38,
+    "fat_g": 1.58,
+    "source": "https://turkomp.tarimorman.gov.tr/food-ekmek-misir-139"
+  },
+  {
+    "name": "Mısır unu",
+    "kcal": 356.0,
+    "protein_g": 5.44,
+    "carbs_g": 72.85,
+    "fat_g": 3.66,
+    "source": "https://turkomp.tarimorman.gov.tr/food-misir-unu-142"
+  },
+  {
+    "name": "Pirinç, Osmancık",
+    "kcal": 341.0,
+    "protein_g": 6.84,
+    "carbs_g": 75.67,
+    "fat_g": 0.44,
+    "source": "https://turkomp.tarimorman.gov.tr/food-pirinc-osmancik-144"
+  },
+  {
+    "name": "Pirinç unu",
+    "kcal": 346.0,
+    "protein_g": 6.72,
+    "carbs_g": 74.84,
+    "fat_g": 1.2,
+    "source": "https://turkomp.tarimorman.gov.tr/food-pirinc-unu-146"
+  },
+  {
+    "name": "Yulaf, beyaz",
+    "kcal": 351.0,
+    "protein_g": 11.35,
+    "carbs_g": 57.27,
+    "fat_g": 5.8,
+    "source": "https://turkomp.tarimorman.gov.tr/food-yulaf-beyaz-148"
+  },
+  {
+    "name": "Ekmek, yulaf",
+    "kcal": 259.0,
+    "protein_g": 10.14,
+    "carbs_g": 42.86,
+    "fat_g": 4.12,
+    "source": "https://turkomp.tarimorman.gov.tr/food-ekmek-yulaf-150"
+  },
+  {
+    "name": "Mercimek, kırmızı, kuru",
+    "kcal": 322.0,
+    "protein_g": 25.81,
+    "carbs_g": 41.94,
+    "fat_g": 1.57,
+    "source": "https://turkomp.tarimorman.gov.tr/food-mercimek-kirmizi-kuru-156"
+  },
+  {
+    "name": "Mercimek, yeşil, kuru",
+    "kcal": 299.0,
+    "protein_g": 23.0,
+    "carbs_g": 36.62,
+    "fat_g": 0.92,
+    "source": "https://turkomp.tarimorman.gov.tr/food-mercimek-yesil-kuru-157"
+  },
+  {
+    "name": "Nohut, Koçbaşı, kuru",
+    "kcal": 334.0,
+    "protein_g": 18.56,
+    "carbs_g": 41.35,
+    "fat_g": 5.33,
+    "source": "https://turkomp.tarimorman.gov.tr/food-nohut-kocbasi-kuru-158"
+  },
+  {
+    "name": "Yer fıstığı, kuru",
+    "kcal": 570.0,
+    "protein_g": 23.51,
+    "carbs_g": 10.49,
+    "fat_g": 45.42,
+    "source": "https://turkomp.tarimorman.gov.tr/food-yer-fistigi-kuru-161"
+  },
+  {
+    "name": "Susam tohumu, kuru",
+    "kcal": 576.0,
+    "protein_g": 16.81,
+    "carbs_g": 2.01,
+    "fat_g": 51.2,
+    "source": "https://turkomp.tarimorman.gov.tr/food-susam-tohumu-kuru-163"
+  },
+  {
+    "name": "Keten tohumu, kuru",
+    "kcal": 454.0,
+    "protein_g": 18.07,
+    "carbs_g": 3.44,
+    "fat_g": 33.11,
+    "source": "https://turkomp.tarimorman.gov.tr/food-keten-tohumu-kuru-165"
+  },
+  {
+    "name": "Çam fıstığı, kuru",
+    "kcal": 675.0,
+    "protein_g": 11.82,
+    "carbs_g": 2.87,
+    "fat_g": 66.66,
+    "source": "https://turkomp.tarimorman.gov.tr/food-cam-fistigi-kuru-166"
+  },
+  {
+    "name": "Domates, sofralık",
+    "kcal": 19.0,
+    "protein_g": 0.89,
+    "carbs_g": 2.86,
+    "fat_g": 0.2,
+    "source": "https://turkomp.tarimorman.gov.tr/food-domates-sofralik-168"
+  },
+  {
+    "name": "Domates, sofralık, kiraz",
+    "kcal": 26.0,
+    "protein_g": 0.87,
+    "carbs_g": 4.62,
+    "fat_g": 0.22,
+    "source": "https://turkomp.tarimorman.gov.tr/food-domates-sofralik-kiraz-169"
+  },
+  {
+    "name": "Domates salçası",
+    "kcal": 97.0,
+    "protein_g": 4.56,
+    "carbs_g": 16.64,
+    "fat_g": 0.52,
+    "source": "https://turkomp.tarimorman.gov.tr/food-domates-salcasi-170"
+  },
+  {
+    "name": "Biber, sivri",
+    "kcal": 28.0,
+    "protein_g": 0.76,
+    "carbs_g": 4.85,
+    "fat_g": 0.13,
+    "source": "https://turkomp.tarimorman.gov.tr/food-biber-sivri-174"
+  },
+  {
+    "name": "Biber, dolma",
+    "kcal": 23.0,
+    "protein_g": 0.68,
+    "carbs_g": 4.23,
+    "fat_g": 0.11,
+    "source": "https://turkomp.tarimorman.gov.tr/food-biber-dolma-175"
+  },
+  {
+    "name": "Biber salçası",
+    "kcal": 112.0,
+    "protein_g": 2.44,
+    "carbs_g": 23.43,
+    "fat_g": 0.44,
+    "source": "https://turkomp.tarimorman.gov.tr/food-biber-salcasi-181"
+  },
+  {
+    "name": "Patlıcan, uzun",
+    "kcal": 23.0,
+    "protein_g": 0.94,
+    "carbs_g": 3.13,
+    "fat_g": 0.23,
+    "source": "https://turkomp.tarimorman.gov.tr/food-patlican-uzun-186"
+  },
+  {
+    "name": "Patlıcan, közlenmiş, konserve",
+    "kcal": 31.0,
+    "protein_g": 0.56,
+    "carbs_g": 5.59,
+    "fat_g": 0.22,
+    "source": "https://turkomp.tarimorman.gov.tr/food-patlican-kozlenmis-konserve-188"
+  },
+  {
+    "name": "Karpuz, çekirdekli",
+    "kcal": 30.0,
+    "protein_g": 0.13,
+    "carbs_g": 6.8,
+    "fat_g": 0.14,
+    "source": "https://turkomp.tarimorman.gov.tr/food-karpuz-cekirdekli-190"
+  },
+  {
+    "name": "Kavun, kışlık Kırkağaç",
+    "kcal": 31.0,
+    "protein_g": 0.28,
+    "carbs_g": 6.72,
+    "fat_g": 0.21,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kavun-kislik-kirkagac-196"
+  },
+  {
+    "name": "Kabak, yazlık, sakız, açık yeşil",
+    "kcal": 18.0,
+    "protein_g": 0.68,
+    "carbs_g": 2.48,
+    "fat_g": 0.24,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kabak-yazlik-sakiz-acik-yesil-198"
+  },
+  {
+    "name": "Kabak, kışlık, balkabağı",
+    "kcal": 41.0,
+    "protein_g": 0.46,
+    "carbs_g": 8.72,
+    "fat_g": 0.2,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kabak-kislik-balkabagi-200"
+  },
+  {
+    "name": "Kabak çekirdeği, kuru",
+    "kcal": 619.0,
+    "protein_g": 28.89,
+    "carbs_g": 10.74,
+    "fat_g": 49.96,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kabak-cekirdegi-kuru-202"
+  },
+  {
+    "name": "Salatalık",
+    "kcal": 16.0,
+    "protein_g": 0.37,
+    "carbs_g": 2.75,
+    "fat_g": 0.32,
+    "source": "https://turkomp.tarimorman.gov.tr/food-salatalik-203"
+  },
+  {
+    "name": "Fasulye",
+    "kcal": 44.0,
+    "protein_g": 2.2,
+    "carbs_g": 6.99,
+    "fat_g": 0.37,
+    "source": "https://turkomp.tarimorman.gov.tr/food-fasulye-206"
+  },
+  {
+    "name": "Fasulye, dermason, kuru",
+    "kcal": 281.0,
+    "protein_g": 21.75,
+    "carbs_g": 29.42,
+    "fat_g": 1.35,
+    "source": "https://turkomp.tarimorman.gov.tr/food-fasulye-dermason-kuru-210"
+  },
+  {
+    "name": "Barbunya fasulyesi, kuru",
+    "kcal": 299.0,
+    "protein_g": 21.07,
+    "carbs_g": 38.8,
+    "fat_g": 1.46,
+    "source": "https://turkomp.tarimorman.gov.tr/food-barbunya-fasulyesi-kuru-211"
+  },
+  {
+    "name": "Bezelye",
+    "kcal": 92.0,
+    "protein_g": 6.49,
+    "carbs_g": 12.22,
+    "fat_g": 0.82,
+    "source": "https://turkomp.tarimorman.gov.tr/food-bezelye-212"
+  },
+  {
+    "name": "Bamya",
+    "kcal": 48.0,
+    "protein_g": 2.9,
+    "carbs_g": 7.2,
+    "fat_g": 0.13,
+    "source": "https://turkomp.tarimorman.gov.tr/food-bamya-221"
+  },
+  {
+    "name": "Semizotu",
+    "kcal": 22.0,
+    "protein_g": 2.64,
+    "carbs_g": 1.77,
+    "fat_g": 0.12,
+    "source": "https://turkomp.tarimorman.gov.tr/food-semizotu-228"
+  },
+  {
+    "name": "Soğan, taze, kök, sap",
+    "kcal": 29.0,
+    "protein_g": 1.31,
+    "carbs_g": 4.63,
+    "fat_g": 0.19,
+    "source": "https://turkomp.tarimorman.gov.tr/food-sogan-taze-kok-sap-229"
+  },
+  {
+    "name": "Soğan, sarı, kuru",
+    "kcal": 40.0,
+    "protein_g": 1.16,
+    "carbs_g": 7.88,
+    "fat_g": 0.18,
+    "source": "https://turkomp.tarimorman.gov.tr/food-sogan-sari-kuru-230"
+  },
+  {
+    "name": "Sarımsak, kuru",
+    "kcal": 129.0,
+    "protein_g": 5.21,
+    "carbs_g": 24.48,
+    "fat_g": 0.54,
+    "source": "https://turkomp.tarimorman.gov.tr/food-sarimsak-kuru-233"
+  },
+  {
+    "name": "Pırasa",
+    "kcal": 34.0,
+    "protein_g": 0.26,
+    "carbs_g": 5.9,
+    "fat_g": 0.33,
+    "source": "https://turkomp.tarimorman.gov.tr/food-pirasa-235"
+  },
+  {
+    "name": "Marul, kıvırcık, salata",
+    "kcal": 17.0,
+    "protein_g": 0.87,
+    "carbs_g": 1.69,
+    "fat_g": 0.23,
+    "source": "https://turkomp.tarimorman.gov.tr/food-marul-kivircik-salata-239"
+  },
+  {
+    "name": "Enginar",
+    "kcal": 32.0,
+    "protein_g": 2.46,
+    "carbs_g": 2.62,
+    "fat_g": 0.2,
+    "source": "https://turkomp.tarimorman.gov.tr/food-enginar-241"
+  },
+  {
+    "name": "Lahana, beyaz, baş",
+    "kcal": 26.0,
+    "protein_g": 0.86,
+    "carbs_g": 4.19,
+    "fat_g": 0.2,
+    "source": "https://turkomp.tarimorman.gov.tr/food-lahana-beyaz-bas-244"
+  },
+  {
+    "name": "Lahana, kırmızı, baş",
+    "kcal": 36.0,
+    "protein_g": 0.52,
+    "carbs_g": 6.99,
+    "fat_g": 0.21,
+    "source": "https://turkomp.tarimorman.gov.tr/food-lahana-kirmizi-bas-245"
+  },
+  {
+    "name": "Turşu, lahana",
+    "kcal": 13.0,
+    "protein_g": 0.19,
+    "carbs_g": 1.47,
+    "fat_g": 0.22,
+    "source": "https://turkomp.tarimorman.gov.tr/food-tursu-lahana-247"
+  },
+  {
+    "name": "Karnabahar",
+    "kcal": 29.0,
+    "protein_g": 1.61,
+    "carbs_g": 3.71,
+    "fat_g": 0.32,
+    "source": "https://turkomp.tarimorman.gov.tr/food-karnabahar-248"
+  },
+  {
+    "name": "Brokoli",
+    "kcal": 39.0,
+    "protein_g": 3.03,
+    "carbs_g": 4.3,
+    "fat_g": 0.35,
+    "source": "https://turkomp.tarimorman.gov.tr/food-brokoli-249"
+  },
+  {
+    "name": "Dereotu",
+    "kcal": 46.0,
+    "protein_g": 2.95,
+    "carbs_g": 5.27,
+    "fat_g": 0.97,
+    "source": "https://turkomp.tarimorman.gov.tr/food-dereotu-255"
+  },
+  {
+    "name": "Roka",
+    "kcal": 26.0,
+    "protein_g": 2.57,
+    "carbs_g": 2.38,
+    "fat_g": 0.27,
+    "source": "https://turkomp.tarimorman.gov.tr/food-roka-256"
+  },
+  {
+    "name": "Havuç, turuncu",
+    "kcal": 37.0,
+    "protein_g": 0.89,
+    "carbs_g": 6.5,
+    "fat_g": 0.2,
+    "source": "https://turkomp.tarimorman.gov.tr/food-havuc-turuncu-258"
+  },
+  {
+    "name": "Maydanoz",
+    "kcal": 37.0,
+    "protein_g": 3.39,
+    "carbs_g": 2.82,
+    "fat_g": 0.56,
+    "source": "https://turkomp.tarimorman.gov.tr/food-maydanoz-263"
+  },
+  {
+    "name": "Ispanak",
+    "kcal": 24.0,
+    "protein_g": 2.49,
+    "carbs_g": 1.37,
+    "fat_g": 0.49,
+    "source": "https://turkomp.tarimorman.gov.tr/food-ispanak-268"
+  },
+  {
+    "name": "Pazı",
+    "kcal": 22.0,
+    "protein_g": 1.44,
+    "carbs_g": 2.74,
+    "fat_g": 0.25,
+    "source": "https://turkomp.tarimorman.gov.tr/food-pazi-271"
+  },
+  {
+    "name": "Nane",
+    "kcal": 41.0,
+    "protein_g": 3.37,
+    "carbs_g": 1.6,
+    "fat_g": 0.88,
+    "source": "https://turkomp.tarimorman.gov.tr/food-nane-274"
+  },
+  {
+    "name": "Mantar, beyaz şapkalı",
+    "kcal": 24.0,
+    "protein_g": 1.5,
+    "carbs_g": 2.59,
+    "fat_g": 0.41,
+    "source": "https://turkomp.tarimorman.gov.tr/food-mantar-beyaz-sapkali-276"
+  },
+  {
+    "name": "Patates, sofralık, sarı, Marfona, Granola, Marabel",
+    "kcal": 68.0,
+    "protein_g": 1.48,
+    "carbs_g": 14.37,
+    "fat_g": 0.23,
+    "source": "https://turkomp.tarimorman.gov.tr/food-patates-sofralik-sari-marfona-granola-marabel-282"
+  },
+  {
+    "name": "Bal, çiçek",
+    "kcal": 325.0,
+    "protein_g": 0.13,
+    "carbs_g": 81.23,
+    "fat_g": 0.0,
+    "source": "https://turkomp.tarimorman.gov.tr/food-bal-cicek-288"
+  },
+  {
+    "name": "Çikolata, bitter",
+    "kcal": 570.0,
+    "protein_g": 4.79,
+    "carbs_g": 55.68,
+    "fat_g": 36.26,
+    "source": "https://turkomp.tarimorman.gov.tr/food-cikolata-bitter-292"
+  },
+  {
+    "name": "Portakal, Washington Navel göbekli portakalı",
+    "kcal": 49.0,
+    "protein_g": 0.32,
+    "carbs_g": 10.49,
+    "fat_g": 0.24,
+    "source": "https://turkomp.tarimorman.gov.tr/food-portakal-washington-navel-gobekli-portakali-300"
+  },
+  {
+    "name": "Portakal suyu",
+    "kcal": 60.0,
+    "protein_g": 0.4,
+    "carbs_g": 14.64,
+    "fat_g": 0.0,
+    "source": "https://turkomp.tarimorman.gov.tr/food-portakal-suyu-303"
+  },
+  {
+    "name": "Mandarin, Klemantin",
+    "kcal": 50.0,
+    "protein_g": 0.47,
+    "carbs_g": 10.7,
+    "fat_g": 0.1,
+    "source": "https://turkomp.tarimorman.gov.tr/food-mandarin-klemantin-307"
+  },
+  {
+    "name": "Limon, Interdonato",
+    "kcal": 43.0,
+    "protein_g": 0.44,
+    "carbs_g": 8.73,
+    "fat_g": 0.36,
+    "source": "https://turkomp.tarimorman.gov.tr/food-limon-interdonato-309"
+  },
+  {
+    "name": "Avokado",
+    "kcal": 143.0,
+    "protein_g": 0.61,
+    "carbs_g": 4.36,
+    "fat_g": 11.48,
+    "source": "https://turkomp.tarimorman.gov.tr/food-avokado-317"
+  },
+  {
+    "name": "Hurma, kuru",
+    "kcal": 301.0,
+    "protein_g": 1.74,
+    "carbs_g": 68.87,
+    "fat_g": 0.26,
+    "source": "https://turkomp.tarimorman.gov.tr/food-hurma-kuru-320"
+  },
+  {
+    "name": "Kivi",
+    "kcal": 63.0,
+    "protein_g": 0.37,
+    "carbs_g": 13.62,
+    "fat_g": 0.18,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kivi-321"
+  },
+  {
+    "name": "Üzüm, yuvarlak, çekirdeksiz, Sultaniye, kuru",
+    "kcal": 305.0,
+    "protein_g": 2.42,
+    "carbs_g": 70.82,
+    "fat_g": 0.2,
+    "source": "https://turkomp.tarimorman.gov.tr/food-uzum-yuvarlak-cekirdeksiz-sultaniye-kuru-326"
+  },
+  {
+    "name": "Elma, yazlık, Gala çeşidi",
+    "kcal": 58.0,
+    "protein_g": 0.33,
+    "carbs_g": 11.9,
+    "fat_g": 0.61,
+    "source": "https://turkomp.tarimorman.gov.tr/food-elma-yazlik-gala-cesidi-332"
+  },
+  {
+    "name": "Ayva, Eşme çeşidi",
+    "kcal": 60.0,
+    "protein_g": 0.35,
+    "carbs_g": 13.92,
+    "fat_g": 0.14,
+    "source": "https://turkomp.tarimorman.gov.tr/food-ayva-esme-cesidi-336"
+  },
+  {
+    "name": "Kiraz, kırmızı, Ziraat 0900 Napolyon çeşidi",
+    "kcal": 63.0,
+    "protein_g": 0.91,
+    "carbs_g": 13.36,
+    "fat_g": 0.29,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kiraz-kirmizi-ziraat-0900-napolyon-cesidi-338"
+  },
+  {
+    "name": "Kayısı, Hacıhaliloğlu, günkurusu",
+    "kcal": 265.0,
+    "protein_g": 2.98,
+    "carbs_g": 59.06,
+    "fat_g": 0.35,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kayisi-hacihaliloglu-gunkurusu-347"
+  },
+  {
+    "name": "Şeftali, erkenci",
+    "kcal": 41.0,
+    "protein_g": 0.85,
+    "carbs_g": 8.09,
+    "fat_g": 0.23,
+    "source": "https://turkomp.tarimorman.gov.tr/food-seftali-erkenci-352"
+  },
+  {
+    "name": "Armut, kışlık, Deveci çeşidi",
+    "kcal": 52.0,
+    "protein_g": 0.57,
+    "carbs_g": 12.07,
+    "fat_g": 0.15,
+    "source": "https://turkomp.tarimorman.gov.tr/food-armut-kislik-deveci-cesidi-357"
+  },
+  {
+    "name": "Vişne, Kütahya",
+    "kcal": 61.0,
+    "protein_g": 0.59,
+    "carbs_g": 12.02,
+    "fat_g": 0.45,
+    "source": "https://turkomp.tarimorman.gov.tr/food-visne-kutahya-360"
+  },
+  {
+    "name": "İncir, Bursa Siyahı",
+    "kcal": 70.0,
+    "protein_g": 1.33,
+    "carbs_g": 14.1,
+    "fat_g": 0.34,
+    "source": "https://turkomp.tarimorman.gov.tr/food-incir-bursa-siyahi-367"
+  },
+  {
+    "name": "Nar, Hicaz çeşidi",
+    "kcal": 61.0,
+    "protein_g": 0.26,
+    "carbs_g": 9.29,
+    "fat_g": 0.21,
+    "source": "https://turkomp.tarimorman.gov.tr/food-nar-hicaz-cesidi-369"
+  },
+  {
+    "name": "Çilek",
+    "kcal": 32.0,
+    "protein_g": 0.9,
+    "carbs_g": 4.88,
+    "fat_g": 0.54,
+    "source": "https://turkomp.tarimorman.gov.tr/food-cilek-377"
+  },
+  {
+    "name": "Zeytin, siyah, salamura",
+    "kcal": 135.0,
+    "protein_g": 1.94,
+    "carbs_g": 2.18,
+    "fat_g": 12.44,
+    "source": "https://turkomp.tarimorman.gov.tr/food-zeytin-siyah-salamura-388"
+  },
+  {
+    "name": "Zeytin, yeşil, salamura",
+    "kcal": 143.0,
+    "protein_g": 1.94,
+    "carbs_g": 1.73,
+    "fat_g": 13.55,
+    "source": "https://turkomp.tarimorman.gov.tr/food-zeytin-yesil-salamura-391"
+  },
+  {
+    "name": "Muz, Anamur çeşidi",
+    "kcal": 79.0,
+    "protein_g": 0.55,
+    "carbs_g": 18.14,
+    "fat_g": 0.11,
+    "source": "https://turkomp.tarimorman.gov.tr/food-muz-anamur-cesidi-395"
+  },
+  {
+    "name": "Ceviz, iç, kuru",
+    "kcal": 679.0,
+    "protein_g": 14.57,
+    "carbs_g": 3.68,
+    "fat_g": 64.82,
+    "source": "https://turkomp.tarimorman.gov.tr/food-ceviz-ic-kuru-400"
+  },
+  {
+    "name": "Su, içme",
+    "kcal": 0.0,
+    "protein_g": 0.0,
+    "carbs_g": 0.0,
+    "fat_g": 0.0,
+    "source": "https://turkomp.tarimorman.gov.tr/food-su-icme-419"
+  },
+  {
+    "name": "Tuz, sofra, iyotlu",
+    "kcal": 1.0,
+    "protein_g": 0.0,
+    "carbs_g": 0.22,
+    "fat_g": 0.0,
+    "source": "https://turkomp.tarimorman.gov.tr/food-tuz-sofra-iyotlu-430"
+  },
+  {
+    "name": "Tahin, İstanbul",
+    "kcal": 676.0,
+    "protein_g": 20.03,
+    "carbs_g": 3.26,
+    "fat_g": 62.2,
+    "source": "https://turkomp.tarimorman.gov.tr/food-tahin-istanbul-440"
+  },
+  {
+    "name": "Peynir, otlu, Van",
+    "kcal": 291.0,
+    "protein_g": 19.52,
+    "carbs_g": 3.28,
+    "fat_g": 22.19,
+    "source": "https://turkomp.tarimorman.gov.tr/food-peynir-otlu-van-454"
+  },
+  {
+    "name": "Bulgur, pilavlık, Gaziantep",
+    "kcal": 357.0,
+    "protein_g": 12.08,
+    "carbs_g": 64.97,
+    "fat_g": 3.95,
+    "source": "https://turkomp.tarimorman.gov.tr/food-bulgur-pilavlik-gaziantep-460"
+  },
+  {
+    "name": "Boza, İstanbul",
+    "kcal": 74.0,
+    "protein_g": 0.64,
+    "carbs_g": 15.57,
+    "fat_g": 0.6,
+    "source": "https://turkomp.tarimorman.gov.tr/food-boza-istanbul-465"
+  },
+  {
+    "name": "Mantı, çiğ, Kayseri",
+    "kcal": 292.0,
+    "protein_g": 12.63,
+    "carbs_g": 45.52,
+    "fat_g": 5.71,
+    "source": "https://turkomp.tarimorman.gov.tr/food-manti-cig-kayseri-472"
+  },
+  {
+    "name": "Kayseri pastırması",
+    "kcal": 252.0,
+    "protein_g": 28.56,
+    "carbs_g": 6.55,
+    "fat_g": 11.97,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kayseri-pastirmasi-474"
+  },
+  {
+    "name": "Tarsus şalgamı, Mersin",
+    "kcal": 5.0,
+    "protein_g": 0.0,
+    "carbs_g": 1.06,
+    "fat_g": 0.0,
+    "source": "https://turkomp.tarimorman.gov.tr/food-tarsus-salgami-mersin-481"
+  },
+  {
+    "name": "Tarhana, kuru, Beypazarı, Ankara",
+    "kcal": 317.0,
+    "protein_g": 14.37,
+    "carbs_g": 54.92,
+    "fat_g": 3.06,
+    "source": "https://turkomp.tarimorman.gov.tr/food-tarhana-kuru-beypazari-ankara-484"
+  },
+  {
+    "name": "Türk kahvesi, İstanbul",
+    "kcal": 278.0,
+    "protein_g": 13.89,
+    "carbs_g": 28.81,
+    "fat_g": 0.34,
+    "source": "https://turkomp.tarimorman.gov.tr/food-turk-kahvesi-istanbul-487"
+  },
+  {
+    "name": "İzmit pişmaniyesi",
+    "kcal": 454.0,
+    "protein_g": 3.53,
+    "carbs_g": 82.43,
+    "fat_g": 12.29,
+    "source": "https://turkomp.tarimorman.gov.tr/food-izmit-pismaniyesi-496"
+  },
+  {
+    "name": "Çorum leblebisi",
+    "kcal": 395.0,
+    "protein_g": 21.56,
+    "carbs_g": 54.43,
+    "fat_g": 7.53,
+    "source": "https://turkomp.tarimorman.gov.tr/food-corum-leblebisi-499"
+  },
+  {
+    "name": "Çipura, yetiştirme",
+    "kcal": 130.0,
+    "protein_g": 19.06,
+    "carbs_g": 0.0,
+    "fat_g": 5.98,
+    "source": "https://turkomp.tarimorman.gov.tr/food-cipura-yetistirme-511"
+  },
+  {
+    "name": "Alabalık, Gökkuşağı, yetiştirme",
+    "kcal": 121.0,
+    "protein_g": 18.78,
+    "carbs_g": 0.0,
+    "fat_g": 5.12,
+    "source": "https://turkomp.tarimorman.gov.tr/food-alabalik-gokkusagi-yetistirme-513"
+  },
+  {
+    "name": "Maraş tarhanası",
+    "kcal": 348.0,
+    "protein_g": 13.0,
+    "carbs_g": 66.5,
+    "fat_g": 2.24,
+    "source": "https://turkomp.tarimorman.gov.tr/food-maras-tarhanasi-516"
+  },
+  {
+    "name": "Afyon pastırması",
+    "kcal": 209.0,
+    "protein_g": 30.63,
+    "carbs_g": 10.4,
+    "fat_g": 4.38,
+    "source": "https://turkomp.tarimorman.gov.tr/food-afyon-pastirmasi-518"
+  },
+  {
+    "name": "Lokum, kaymaklı, Afyon",
+    "kcal": 376.0,
+    "protein_g": 0.81,
+    "carbs_g": 72.56,
+    "fat_g": 8.79,
+    "source": "https://turkomp.tarimorman.gov.tr/food-lokum-kaymakli-afyon-519"
+  },
+  {
+    "name": "Kayseri sucuğu",
+    "kcal": 431.0,
+    "protein_g": 20.38,
+    "carbs_g": 9.53,
+    "fat_g": 34.36,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kayseri-sucugu-521"
+  },
+  {
+    "name": "Pekmez, üzüm, Ürgüp",
+    "kcal": 240.0,
+    "protein_g": 1.0,
+    "carbs_g": 58.7,
+    "fat_g": 0.0,
+    "source": "https://turkomp.tarimorman.gov.tr/food-pekmez-uzum-urgup-525"
+  },
+  {
+    "name": "İncir, kuru, İzmir",
+    "kcal": 298.0,
+    "protein_g": 3.25,
+    "carbs_g": 65.2,
+    "fat_g": 0.6,
+    "source": "https://turkomp.tarimorman.gov.tr/food-incir-kuru-izmir-529"
+  },
+  {
+    "name": "Nar ekşisi, Hatay",
+    "kcal": 308.0,
+    "protein_g": 0.0,
+    "carbs_g": 77.0,
+    "fat_g": 0.0,
+    "source": "https://turkomp.tarimorman.gov.tr/food-nar-eksisi-hatay-532"
+  },
+  {
+    "name": "Eski kaşar, Kars",
+    "kcal": 377.0,
+    "protein_g": 27.56,
+    "carbs_g": 0.47,
+    "fat_g": 29.4,
+    "source": "https://turkomp.tarimorman.gov.tr/food-eski-kasar-kars-544"
+  },
+  {
+    "name": "Erzincan tulum peyniri",
+    "kcal": 334.0,
+    "protein_g": 19.59,
+    "carbs_g": 9.21,
+    "fat_g": 24.32,
+    "source": "https://turkomp.tarimorman.gov.tr/food-erzincan-tulum-peyniri-547"
+  },
+  {
+    "name": "Çökelek, Çorum",
+    "kcal": 177.0,
+    "protein_g": 26.86,
+    "carbs_g": 1.0,
+    "fat_g": 7.26,
+    "source": "https://turkomp.tarimorman.gov.tr/food-cokelek-corum-552"
+  },
+  {
+    "name": "Edirne beyaz peyniri",
+    "kcal": 306.0,
+    "protein_g": 17.16,
+    "carbs_g": 4.71,
+    "fat_g": 24.24,
+    "source": "https://turkomp.tarimorman.gov.tr/food-edirne-beyaz-peyniri-563"
+  },
+  {
+    "name": "Sütlaç, Hamsiköy, Trabzon",
+    "kcal": 128.0,
+    "protein_g": 3.64,
+    "carbs_g": 16.04,
+    "fat_g": 5.32,
+    "source": "https://turkomp.tarimorman.gov.tr/food-sutlac-hamsikoy-trabzon-569"
+  },
+  {
+    "name": "Yaprak sarma, zeytinyağlı, İzmir",
+    "kcal": 184.0,
+    "protein_g": 3.19,
+    "carbs_g": 23.18,
+    "fat_g": 7.76,
+    "source": "https://turkomp.tarimorman.gov.tr/food-yaprak-sarma-zeytinyagli-izmir-571"
+  },
+  {
+    "name": "Çubuk turşusu, salatalık, Ankara",
+    "kcal": 16.0,
+    "protein_g": 0.38,
+    "carbs_g": 1.06,
+    "fat_g": 0.62,
+    "source": "https://turkomp.tarimorman.gov.tr/food-cubuk-tursusu-salatalik-ankara-574"
+  },
+  {
+    "name": "Mersin cezeryesi, cevizli",
+    "kcal": 374.0,
+    "protein_g": 2.13,
+    "carbs_g": 68.22,
+    "fat_g": 8.28,
+    "source": "https://turkomp.tarimorman.gov.tr/food-mersin-cezeryesi-cevizli-578"
+  },
+  {
+    "name": "Ramazan pidesi",
+    "kcal": 258.0,
+    "protein_g": 7.58,
+    "carbs_g": 51.39,
+    "fat_g": 1.5,
+    "source": "https://turkomp.tarimorman.gov.tr/food-ramazan-pidesi-581"
+  },
+  {
+    "name": "Antep baklavası, fıstıklı",
+    "kcal": 432.0,
+    "protein_g": 5.53,
+    "carbs_g": 48.26,
+    "fat_g": 22.64,
+    "source": "https://turkomp.tarimorman.gov.tr/food-antep-baklavasi-fistikli-586"
+  },
+  {
+    "name": "Maraş dondurması",
+    "kcal": 176.0,
+    "protein_g": 4.85,
+    "carbs_g": 31.79,
+    "fat_g": 3.26,
+    "source": "https://turkomp.tarimorman.gov.tr/food-maras-dondurmasi-587"
+  },
+  {
+    "name": "Yaz helvası, cevizli, Safranbolu",
+    "kcal": 437.0,
+    "protein_g": 9.5,
+    "carbs_g": 59.26,
+    "fat_g": 16.94,
+    "source": "https://turkomp.tarimorman.gov.tr/food-yaz-helvasi-cevizli-safranbolu-590"
+  },
+  {
+    "name": "Ezine peyniri",
+    "kcal": 309.0,
+    "protein_g": 18.22,
+    "carbs_g": 3.05,
+    "fat_g": 24.88,
+    "source": "https://turkomp.tarimorman.gov.tr/food-ezine-peyniri-591"
+  },
+  {
+    "name": "Ayran, yayık, Diyarbakır",
+    "kcal": 30.0,
+    "protein_g": 2.23,
+    "carbs_g": 1.18,
+    "fat_g": 1.8,
+    "source": "https://turkomp.tarimorman.gov.tr/food-ayran-yayik-diyarbakir-595"
+  },
+  {
+    "name": "Tahin helvası, İstanbul",
+    "kcal": 533.0,
+    "protein_g": 11.55,
+    "carbs_g": 45.42,
+    "fat_g": 32.2,
+    "source": "https://turkomp.tarimorman.gov.tr/food-tahin-helvasi-istanbul-598"
+  },
+  {
+    "name": "Kestane şekeri, Bursa",
+    "kcal": 273.0,
+    "protein_g": 1.06,
+    "carbs_g": 62.74,
+    "fat_g": 1.09,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kestane-sekeri-bursa-600"
+  },
+  {
+    "name": "Aşure, İstanbul",
+    "kcal": 87.0,
+    "protein_g": 2.22,
+    "carbs_g": 15.2,
+    "fat_g": 0.44,
+    "source": "https://turkomp.tarimorman.gov.tr/food-asure-istanbul-609"
+  },
+  {
+    "name": "Oltu cağ kebabı (döner, et, pişmiş)",
+    "kcal": 302.0,
+    "protein_g": 21.06,
+    "carbs_g": 0.0,
+    "fat_g": 24.24,
+    "source": "https://turkomp.tarimorman.gov.tr/food-oltu-cag-kebabi-doner-et-pismis-612"
+  },
+  {
+    "name": "Döner, et, pişmiş, Bursa",
+    "kcal": 333.0,
+    "protein_g": 22.33,
+    "carbs_g": 0.0,
+    "fat_g": 27.12,
+    "source": "https://turkomp.tarimorman.gov.tr/food-doner-et-pismis-bursa-615"
+  },
+  {
+    "name": "Kavurma, et, Erzurum",
+    "kcal": 463.0,
+    "protein_g": 29.69,
+    "carbs_g": 0.0,
+    "fat_g": 38.27,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kavurma-et-erzurum-617"
+  },
+  {
+    "name": "Kefir, Kars",
+    "kcal": 52.0,
+    "protein_g": 3.0,
+    "carbs_g": 6.34,
+    "fat_g": 1.62,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kefir-kars-621"
+  },
+  {
+    "name": "Simit, İzmir",
+    "kcal": 368.0,
+    "protein_g": 12.14,
+    "carbs_g": 38.42,
+    "fat_g": 16.46,
+    "source": "https://turkomp.tarimorman.gov.tr/food-simit-izmir-623"
+  },
+  {
+    "name": "Muhallebi, İstanbul",
+    "kcal": 143.0,
+    "protein_g": 3.51,
+    "carbs_g": 18.48,
+    "fat_g": 5.64,
+    "source": "https://turkomp.tarimorman.gov.tr/food-muhallebi-istanbul-629"
+  },
+  {
+    "name": "Keşkül, İstanbul",
+    "kcal": 141.0,
+    "protein_g": 2.49,
+    "carbs_g": 19.5,
+    "fat_g": 5.66,
+    "source": "https://turkomp.tarimorman.gov.tr/food-keskul-istanbul-632"
+  },
+  {
+    "name": "Kazandibi, İstanbul",
+    "kcal": 165.0,
+    "protein_g": 4.74,
+    "carbs_g": 24.11,
+    "fat_g": 5.33,
+    "source": "https://turkomp.tarimorman.gov.tr/food-kazandibi-istanbul-635"
+  },
+  {
+    "name": "Lokum, sade, İstanbul",
+    "kcal": 359.0,
+    "protein_g": 0.13,
+    "carbs_g": 89.28,
+    "fat_g": 0.19,
+    "source": "https://turkomp.tarimorman.gov.tr/food-lokum-sade-istanbul-644"
+  },
+  {
+    "name": "Bazlama",
+    "kcal": 224.0,
+    "protein_g": 5.76,
+    "carbs_g": 48.26,
+    "fat_g": 0.14,
+    "source": "https://turkomp.tarimorman.gov.tr/food-bazlama-677"
+  },
+  {
+    "name": "Lavaş",
+    "kcal": 284.0,
+    "protein_g": 7.0,
+    "carbs_g": 57.51,
+    "fat_g": 2.23,
+    "source": "https://turkomp.tarimorman.gov.tr/food-lavas-678"
+  },
+  {
+    "name": "Katmer, sade",
+    "kcal": 373.0,
+    "protein_g": 5.66,
+    "carbs_g": 50.33,
+    "fat_g": 15.59,
+    "source": "https://turkomp.tarimorman.gov.tr/food-katmer-sade-679"
+  },
+  {
+    "name": "Baklava, cevizli, Safranbolu",
+    "kcal": 451.0,
+    "protein_g": 4.1,
+    "carbs_g": 54.66,
+    "fat_g": 22.63,
+    "source": "https://turkomp.tarimorman.gov.tr/food-baklava-cevizli-safranbolu-682"
+  },
+  {
+    "name": "Yaprak sarma, etli, Safranbolu",
+    "kcal": 182.0,
+    "protein_g": 5.88,
+    "carbs_g": 20.4,
+    "fat_g": 7.47,
+    "source": "https://turkomp.tarimorman.gov.tr/food-yaprak-sarma-etli-safranbolu-684"
+  },
+  {
+    "name": "Fındık, iç, kavrulmuş",
+    "kcal": 670.0,
+    "protein_g": 13.62,
+    "carbs_g": 10.13,
+    "fat_g": 61.28,
+    "source": "https://turkomp.tarimorman.gov.tr/food-findik-ic-kavrulmus-685"
+  },
+  {
+    "name": "Antep fıstığı, iç, kavrulmuş",
+    "kcal": 608.0,
+    "protein_g": 18.29,
+    "carbs_g": 16.13,
+    "fat_g": 49.96,
+    "source": "https://turkomp.tarimorman.gov.tr/food-antep-fistigi-ic-kavrulmus-688"
+  },
+  {
+    "name": "Ayran, tam yağlı",
+    "kcal": 37.0,
+    "protein_g": 1.98,
+    "carbs_g": 2.71,
+    "fat_g": 2.0,
+    "source": "https://turkomp.tarimorman.gov.tr/food-ayran-tam-yagli-700"
+  },
+  {
+    "name": "Deniz börülcesi",
+    "kcal": 36.0,
+    "protein_g": 0.86,
+    "carbs_g": 5.82,
+    "fat_g": 0.49,
+    "source": "https://turkomp.tarimorman.gov.tr/food-deniz-borulcesi-710"
+  },
+  {
+    "name": "Nohut, haşlanmış, konserve",
+    "kcal": 106.0,
+    "protein_g": 5.31,
+    "carbs_g": 16.01,
+    "fat_g": 0.98,
+    "source": "https://turkomp.tarimorman.gov.tr/food-nohut-haslanmis-konserve-756"
+  },
+  {
+    "name": "Mercimek çorbası",
+    "kcal": 78.53,
+    "protein_g": 4.17,
+    "carbs_g": 8.75,
+    "fat_g": 2.28,
+    "recipe_g": {
+      "Mercimek, kırmızı, kuru": 150,
+      "Soğan, sarı, kuru": 80,
+      "Havuç, turuncu": 60,
+      "Patates, sofralık, sarı, Marfona, Granola, Marabel": 100,
+      "Ayçiçek yağı": 20,
+      "Su, içme": 700,
+      "Tuz, sofra, iyotlu": 5
+    },
+    "yield_g": 1000
+  },
+  {
+    "name": "Menemen",
+    "kcal": 87.2,
+    "protein_g": 4.06,
+    "carbs_g": 2.87,
+    "fat_g": 6.34,
+    "recipe_g": {
+      "Domates, sofralık": 300,
+      "Biber, sivri": 60,
+      "Yumurta, tavuk, tam": 100,
+      "Zeytinyağı, sızma": 15,
+      "Tuz, sofra, iyotlu": 2
+    },
+    "yield_g": 400
+  },
+  {
+    "name": "Pirinç pilavı",
+    "kcal": 152.89,
+    "protein_g": 2.47,
+    "carbs_g": 27.28,
+    "fat_g": 3.49,
+    "recipe_g": {
+      "Pirinç, Osmancık": 180,
+      "Tereyağı, kahvaltılık, pastörize (süt yağı ≥ % 82)": 20,
+      "Su, içme": 340,
+      "Tuz, sofra, iyotlu": 3
+    },
+    "yield_g": 500
+  },
+  {
+    "name": "Bulgur pilavı",
+    "kcal": 144.34,
+    "protein_g": 3.89,
+    "carbs_g": 20.83,
+    "fat_g": 4.55,
+    "recipe_g": {
+      "Bulgur, pilavlık, Gaziantep": 180,
+      "Soğan, sarı, kuru": 60,
+      "Domates salçası": 20,
+      "Zeytinyağı, sızma": 20,
+      "Su, içme": 380,
+      "Tuz, sofra, iyotlu": 3
+    },
+    "yield_g": 600
+  },
+  {
+    "name": "Tarhana çorbası",
+    "kcal": 44.94,
+    "protein_g": 1.53,
+    "carbs_g": 5.84,
+    "fat_g": 1.56,
+    "recipe_g": {
+      "Tarhana, kuru, Beypazarı, Ankara": 100,
+      "Domates salçası": 20,
+      "Tereyağı, kahvaltılık, pastörize (süt yağı ≥ % 82)": 15,
+      "Su, içme": 950
+    },
+    "yield_g": 1000
+  },
+  {
+    "name": "Cacık",
+    "kcal": 46.69,
+    "protein_g": 2.86,
+    "carbs_g": 3.48,
+    "fat_g": 2.37,
+    "recipe_g": {
+      "Yoğurt, homojenize, tam yağlı (süt yağı ≥ % 3.8)": 300,
+      "Salatalık": 125,
+      "Sarımsak, kuru": 5,
+      "Su, içme": 68,
+      "Tuz, sofra, iyotlu": 2
+    },
+    "yield_g": 500
+  },
+  {
+    "name": "Çoban salatası",
+    "kcal": 47.26,
+    "protein_g": 0.73,
+    "carbs_g": 3.38,
+    "fat_g": 3.22,
+    "recipe_g": {
+      "Domates, sofralık": 250,
+      "Salatalık": 150,
+      "Soğan, sarı, kuru": 50,
+      "Biber, sivri": 35,
+      "Zeytinyağı, sızma": 15
+    },
+    "yield_g": 500
+  },
+  {
+    "name": "Yoğurtlu mantı (Kayseri)",
+    "kcal": 153.85,
+    "protein_g": 6.47,
+    "carbs_g": 19.74,
+    "fat_g": 5.09,
+    "recipe_g": {
+      "Mantı, çiğ, Kayseri": 200,
+      "Yoğurt, homojenize, tam yağlı (süt yağı ≥ % 3.8)": 150,
+      "Sarımsak, kuru": 5,
+      "Tereyağı, kahvaltılık, pastörize (süt yağı ≥ % 82)": 10,
+      "Su, içme": 135
+    },
+    "yield_g": 500
+  }
+]
