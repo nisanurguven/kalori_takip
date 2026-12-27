@@ -8,6 +8,7 @@ function showTab(name) {
     tab.tabIndex = active ? 0 : -1;
     document.getElementById(`panel-${tab.dataset.tab}`).hidden = !active;
   });
+  document.dispatchEvent(new CustomEvent("tabchange", { detail: name }));
   history.replaceState(null, "", `#${name}`);
 }
 
