@@ -5,6 +5,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from src.api import users
 from src.api.errors import register_error_handlers
 from src.config import get_settings
 from src.database import init_db
@@ -26,6 +27,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
 register_request_logging(app)
 register_error_handlers(app)
+app.include_router(users.router)
 
 
 @app.get("/health")
