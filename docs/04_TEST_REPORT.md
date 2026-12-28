@@ -1,6 +1,7 @@
 # Test Raporu
 
-> Taslak. Test Sonuçları 3. haftada doldurulacak, diğer bölümler proje ilerledikçe güncellenecek.
+> Son güncelleme: 28 Aralık 2026. Birleşmeyi bekleyen PR'ların testleri "PR'da" olarak işaretlidir.
+> Tüm PR'lar `main`'e girince sonuçlar son CI koşusuyla güncellenecek.
 
 ## Test Stratejisi
 
@@ -9,17 +10,25 @@ başarılı ve bir hata senaryosu test edilir.
 
 | Seviye | Neyi doğrular | Dosya | Durum |
 |---|---|---|---|
-| API | `/health` yanıtı, bilinmeyen adreste 404 | `tests/test_health.py` | Hazır |
-| API | İstek logları, 4xx yanıtların korunması, beklenmeyen hatada 500 | `tests/test_logging.py` | Hazır |
-| Birim | BMR, TDEE, hedef kalori ve makro hesapları | `tests/test_nutrition.py` | Planlandı |
-| API | Profil, besin arama, öğün ve özet endpoint'leri | Endpoint'lerle birlikte | Planlandı |
-| Entegrasyon | Profil oluştur → besin ara → öğün ekle → günlük özeti kontrol et | `test/meal-flow` dalında | Planlandı |
+| API | `/health` yanıtı, bilinmeyen adreste 404 | `tests/test_health.py` | `main`'de |
+| API | İstek logları, 4xx yanıtların korunması, beklenmeyen hatada 500 | `tests/test_logging.py` | `main`'de |
+| API | Geçersiz girdide 400 ve Türkçe hata mesajları | `tests/test_errors.py` | `main`'de |
+| Birim | BMR, TDEE, hedef kalori ve makro hesapları | `tests/test_nutrition.py` | `main`'de |
+| Birim | Hesaplarda uç durumlar, NaN ve sonsuz değerler | `tests/test_nutrition_edge_cases.py` | `main`'de |
+| Veritabanı | User, Food ve MealEntry modelleri | `tests/test_models.py` | `main`'de |
+| API | Profil oluşturma, getirme, güncelleme, enerji planı | `tests/test_users.py` | PR'da (#59) |
+| Veri | Besin verisi ve yükleme kodu | `tests/test_seed.py` | PR'da (#60, #62) |
+| API | Besin arama, öğün ekleme, listeleme, silme | `tests/test_foods_and_meals.py` | PR'da (#61) |
+| API | Ana sayfanın ve statik dosyaların sunulması | `tests/test_frontend.py` | PR'da (#48) |
+| API | Haftalık özet | `tests/test_weekly_summary.py` | PR'da (#64) |
+| Entegrasyon | Profil → enerji planı → güncelleme, uygulama yeniden başlayınca verinin korunması | `tests/test_integration_profile.py` | `test/meal-flow` dalında |
+| Entegrasyon | Profil → besin ara → öğün ekle → haftalık özet → sil | `tests/test_integration_meals.py` | Yazıldı, #59, #60, #61 ve #64'ü bekliyor |
 
 **Hata senaryoları:** Geçersiz girdi 400, bulunamayan kaynak 404, beklenmeyen hata 500 döner.
 500 yanıtında hata ayrıntısı kullanıcıya gösterilmez, yalnızca loga yazılır.
 
-**Test verisi:** Veritabanı kullanan testler, geliştirme verisinden ayrı bir veritabanında
-çalışacak (pytest fixture).
+**Test verisi:** Entegrasyon testleri, geliştirme verisinden ayrı ve her test için yeniden oluşturulan
+geçici bir SQLite dosyasında çalışır (`tests/conftest.py`, `integration_client` fixture'ı).
 
 **Sürekli entegrasyon:** GitHub Actions her push ve PR'da iki iş çalıştırır (`.github/workflows/ci.yml`):
 
@@ -63,7 +72,23 @@ Ardından <http://localhost:8000/health> adresi `{"status":"ok"}` döndürmelidi
 
 ## Test Sonuçları
 
-_3. haftada son CI koşusu ve test kapsamı ile doldurulacak._
+| Koşu | Tarih | Sonuç | Kapsam |
+|---|---|---|---|
+| [`main` CI koşusu](https://github.com/nisanurguven/kalori_takip/actions/runs/52101811253) (`220c311`) | 27 Aralık 2026 | 163 test geçti, `ruff` temiz | %83 |
+| Yerel ön kontrol: `main` ile #48, #59, #60, #61, #62, #63 ve #64 geçici olarak birleştirildi | 28 Aralık 2026 | 254 test geçti | %93 |
+
+İkinci satır resmî CI sonucu değildir; açık PR'ların birlikte çalıştığını önceden görmek için yapıldı.
+Bu koşuda kapsamı %100'ün altında kalan dosyalar `src/api/errors.py` (%70, bazı hata mesajı türleri)
+ve `src/database.py` (%96) oldu.
+
+**Tarayıcı denemesi (28 Aralık 2026, yerel, Microsoft Edge, geçici betikle):** Profil kaydetme, besin arama, öğün
+ekleme, günlük özet ve haftalık özet çalıştı. PR #63'te üç sorun bulundu:
+
+- Sekme kapanınca profil bağlantısı kayboluyor (`sessionStorage`).
+- Sunucudaki veri silinirse açık sayfada profil güncellemesi sürekli 404 dönüyor.
+- Enerji planı hesaplanamayan uç profillerde öğün listesi yenilenmiyor.
+
+**Henüz yapılmayanlar:** Günlük özet API'sinin (#16) entegrasyon testi ve canlı ortam denemesi (#41).
 
 ## Bilinen Kısıtlar
 
