@@ -21,7 +21,10 @@ def test_db(tmp_path, monkeypatch):
         connect_args={"check_same_thread": False},
     )
     monkeypatch.setattr(database, "engine", engine)
-    monkeypatch.setattr(database, "SessionLocal", sessionmaker(bind=engine))
+    session_factory = sessionmaker(bind=engine)
+    monkeypatch.setattr(database, "SessionLocal", session_factory)
+    # Besin yükleme kodu SessionLocal'ı src.main içine import eder; o ad da değişmelidir.
+    monkeypatch.setattr("src.main.SessionLocal", session_factory, raising=False)
     yield engine
     engine.dispose()
 
