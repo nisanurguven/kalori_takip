@@ -8,6 +8,8 @@ from fastapi.staticfiles import StaticFiles
 
 from src.api import summary, users
 from src.api.errors import register_error_handlers
+from src.api.foods import router as foods_router
+from src.api.meals import router as meals_router
 from src.config import get_settings
 from src.database import SessionLocal, init_db
 from src.logging_config import register_request_logging, setup_logging
@@ -33,6 +35,8 @@ register_request_logging(app)
 register_error_handlers(app)
 app.include_router(users.router)
 app.include_router(summary.router)
+app.include_router(foods_router)
+app.include_router(meals_router)
 
 
 @app.get("/health")
