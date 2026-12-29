@@ -127,24 +127,26 @@ erDiagram
 
 ## API Özeti
 
-Bu tablo taslaktır; endpoint'ler geliştirildikçe güncellenecektir.
+"(PR #...)" işaretli endpoint'ler henüz `main` dalında değildir; ilgili PR birleşince eklenecektir.
 
 | Metot | Yol | Açıklama | Başarı kodu | Hata kodları | Sahibi |
 |---|---|---|---|---|---|
 | GET | `/health` | Sağlık kontrolü | 200 | 500 | K5 |
 | POST | `/api/users` | Profil oluşturur | 201 | 400, 500 | K2 |
-| GET | `/api/users/{id}` | Profili getirir | 200 | 400, 404, 500 | K2 |
-| PUT | `/api/users/{id}` | Profili günceller | 200 | 400, 404, 500 | K2 |
-| GET | `/api/users/{id}/energy-plan` | BMR, TDEE, hedef kalori ve makroları getirir | 200 | 400, 404, 500 | K2 |
-| GET | `/api/summary/daily?user_id=&date=` | Günün kalori ve makro toplamları, kalan kalori | 200 | 400, 404, 500 | K2 |
-| GET | `/api/foods?q=` | Besin arar; sonuç yoksa boş liste | 200 | 400, 500 | K3 |
-| GET | `/api/foods/{id}` | Besin detayını getirir | 200 | 400, 404, 500 | K3 |
-| POST | `/api/meals` | Öğün ekler | 201 | 400, 404, 500 | K3 |
-| GET | `/api/meals?user_id=&date=` | Günün öğünlerini listeler | 200 | 400, 404, 500 | K3 |
-| DELETE | `/api/meals/{id}` | Öğünü siler | 204 | 400, 404, 500 | K3 |
-| GET | `/api/summary/weekly?user_id=` | Son 7 günün günlük kalori toplamları | 200 | 400, 404, 500 | K1 |
+| GET | `/api/users/{user_id}` | Profili getirir | 200 | 400, 404, 500 | K2 |
+| PUT | `/api/users/{user_id}` | Profilin tamamını günceller | 200 | 400, 404, 500 | K2 |
+| GET | `/api/users/{user_id}/energy-plan` | BMR, TDEE, hedef kalori ve makroları getirir | 200 | 400, 404, 500 | K2 |
+| GET | `/api/summary/daily?user_id=&date=` | Günün kalori ve makro toplamları, hedef, kalan kalori (PR #69) | 200 | 400, 404, 500 | K2 |
+| GET | `/api/summary/weekly?user_id=&date=` | Son 7 günün günlük kalori toplamları ve hedef (PR #64) | 200 | 400, 404, 500 | K1 |
+| GET | `/api/foods?q=` | Besin arar; sonuç yoksa boş liste (PR #61) | 200 | 400, 500 | K3 |
+| GET | `/api/foods/{food_id}` | Besin detayını getirir (PR #61) | 200 | 400, 404, 500 | K3 |
+| POST | `/api/meals` | Öğün ekler (PR #61) | 201 | 400, 404, 500 | K3 |
+| GET | `/api/meals?user_id=&date=&grouped=` | Günün öğünlerini listeler (PR #61) | 200 | 400, 404, 500 | K3 |
+| DELETE | `/api/meals/{meal_id}` | Öğünü siler, gövde döndürmez (PR #61) | 204 | 400, 404, 500 | K3 |
 
-201 ve 204 başarı kodları öneridir; endpoint sahipleri uygularken kesinleştirir.
+- `date` biçimi `YYYY-MM-DD`'dir. Günlük özette verilmezse bugün, haftalık özette verilmezse bugün biten
+  7 gün kullanılır; `/api/meals` için zorunludur.
+- `grouped` isteğe bağlıdır; `true` ise öğünler `meal_type` değerine göre gruplanır.
 
 **Hata kodları:** geçersiz girdi **400**, bulunamayan kaynak **404**, beklenmeyen hata **500**.
 Tüm hatalar aynı biçimde döner:

@@ -12,7 +12,8 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
 
 | Araç | Kullanan | Ne için kullanıldı |
 |---|---|---|
-| Claude Code (Anthropic, Claude modeli) | Nisanur (K1) | PRD ve AGENTS.md taslakları, GitHub iş panosu ve issue'ların hazırlanması, Pull Request incelemelerinde içerik kontrolü, git/GitHub adımlarının açıklanması |
+| Claude Code (Anthropic, Claude modeli) | Nisanur (K1) | PRD ve AGENTS.md taslakları, GitHub iş panosu ve issue'ların hazırlanması, Pull Request incelemelerinde içerik kontrolü, git/GitHub adımlarının açıklanması, haftalık özet endpoint'i ve testleri, README |
+| Claude Code ve Claude (sohbet) | Beyza (K2) | Enerji hesaplamaları, hata yönetimi, veritabanı modelleri, profil API'si, günlük özet API'si, testler, mimari doküman |
 
 ## Başarılı Prompt Örnekleri
 
@@ -41,6 +42,32 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
   olduğunu doğruladı.
 - **Neden işe yaradı:** Kuralları maddeler hâlinde verdik; YZ bunları mevcut koda ve klasör
   yapısına bakarak somut örneklerle (ör. `from src.config import get_settings`) açtı.
+
+### 3. Haftalık özet endpoint'i — Nisanur (K1)
+
+- **İstek (özet):** "`GET /api/summary/weekly?user_id=` endpoint'ini yaz: son 7 günün günlük
+  kalori toplamlarını döndürsün. Önce mevcut modellere (`src/models.py`) ve Beyza'nın profil
+  API'sindeki (#59) yapıya bak, aynı hata kodlarını ve Türkçe mesajları kullan. Başarılı ve
+  hatalı istekler için test yaz, `ruff` ve `pytest` geçsin."
+- **Sonuç:** Öğün girilmeyen günleri 0 kcal olarak dolduran, grafikteki hedef çizgisi için
+  `target_kcal` değerini de veren endpoint ve 10 test (#64).
+- **Neden işe yaradı:** YZ'den yazmadan önce mevcut kodu okumasını istedik. Böylece ekibin
+  kullandığı kalıpları (404 mesajı, kimlik sınırı, test veritabanı) kendisi uydurmadı, koddan
+  aldı. Testlerin geçmesini istemek, aşağıdaki 3. hatanın yakalanmasını sağladı.
+
+### 4. Kuralları baştan yazılmış prompt: enerji hesaplamaları — Beyza (K2)
+
+- **İstek (özet):** "Ben K2'yim. Ekip rehberini (`EKIP_REHBERI.md`) oku ve kurallarına uy. main'e
+  asla commit/push yapma, sudo gerektiren komut çalıştırma. `nutrition.py` ve `test_nutrition.py`
+  dosyalarını yaz. Hata mesajları düzgün Türkçe olsun. `build_energy_plan` rehberdeki alan
+  adlarıyla düz sözlük döndürsün (`bmr`, `tdee`, `target_kcal`, `protein_g`, `carbs_g`, `fat_g`).
+  PRD örneğini test olarak ekle (kadın, 25 yaş, 60 kg, 165 cm → BMR 1345,25, TDEE ≈ 2085).
+  `pytest` ve `ruff` geçsin, 2 küçük commit at, push yapma."
+- **Sonuç:** BMR, TDEE, hedef kalori ve makro hesapları ile 23 test yazıldı; toplam 29 testin
+  hepsi ve `ruff` geçti, commit'ler istenen mesajlarla atıldı (#49).
+- **Neden işe yaradı:** Yasakları (main, sudo), alan adlarını ve beklenen sayısal sonucu açıkça
+  yazdım. İlk denemede hata mesajları Türkçe karakter olmadan yazılmıştı ("Gecersiz",
+  "olmalidir"); bunu kodu okurken fark edip bu prompt'a kural olarak ekledim.
 
 ### Nerede hız kazandık
 
@@ -82,6 +109,55 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
   onayladı; hesaplama kodunda (#49) aynı değerler kullanıldı.
 - **Ders:** YZ, eksik bilgiyi sormadan tahminle tamamlayabiliyor. Özellikle sayısal değerlerin
   kaynağını kontrol ediyor, emin olmadıklarımızı ekibe soruyoruz.
+
+### 3. Yanlış elle hesap: testte hedef kaloriyi yanlış yazması — Nisanur (K1)
+
+- **Ne oldu:** Haftalık özet testini yazarken YZ, örnek kullanıcının (25 yaş, kadın, 60 kg,
+  165 cm, orta hareketli) günlük hedefini "kafadan" 2071,2 kcal olarak teste yazdı. Doğru değer
+  `1345,25 × 1,55 = 2085,1` kcal; aynı örnek PRD'de de var.
+- **Neden sorun:** Kod doğruydu ama test yanlış bir sayı bekliyordu. Test "düzeltilsin" diye
+  kod bu yanlış sayıya uydurulsaydı hesaplama bozulacaktı.
+- **Müdahale:** `pytest` testi kırmızı verdi (`2085.1 == 2071.2`). Sayıyı PRD'deki formülle
+  elle hesaplayınca hatanın testte olduğu görüldü; kodu değil testi düzelttik ve testin içine
+  hesabın kendisini yorum olarak yazdık.
+- **Ders:** YZ'nin yazdığı beklenen değerler de kontrol edilmeli. Bir test kırıldığında önce
+  "kod mu yanlış, beklenen değer mi?" diye bakıyoruz.
+
+### 4. Dosyaya görünmeyen karakter eklemesi: README'deki Windows yolu — Nisanur (K1)
+
+- **Ne oldu:** README'ye kurulum adımlarını eklerken YZ metni bir Python betiğiyle dosyaya yazdı.
+  Betikteki `.venv\Scripts\activate` yolunda `\a` bir kaçış dizisi olarak okundu ve dosyaya
+  görünmeyen bir "zil" (BEL) karakteri girdi; satır `.venv\Scriptsctivate` gibi görünüyordu.
+- **Neden sorun:** Fark edilmeseydi Windows kullanan biri bu komutu kopyaladığında sanal ortamı
+  açamayacaktı.
+- **Müdahale:** Commit'ten önce değişen satırları `grep` ile kontrol ederken bozuk satır görüldü.
+  Görünmeyen karakter temizlendi ve satır karakter karakter (`od -c`) doğrulandıktan sonra commit
+  atıldı (#65).
+- **Ders:** YZ'nin dosyaya yazdığı her şeyi commit'ten önce `git diff` ile okuyoruz; özellikle
+  ters bölü (`\`) içeren yollar ve komutlar.
+
+### 5. Geçersiz sayıları kabul eden hesaplama: NaN ve sonsuz — Beyza (K2)
+
+- **Ne oldu:** Claude'un yazdığı `nutrition.py` (#49), NaN ve sonsuz değerleri geçerli girdi
+  sayıyordu. Kullandığı `value <= 0` kontrolü NaN'ı yakalamıyordu.
+- **Neden sorun:** Kilo NaN girildiğinde hata verilmiyor, enerji planının tüm değerleri `nan`
+  çıkıyordu. İlk yazılan testlerin hepsi geçtiği için hata görünmüyordu.
+- **Müdahale:** Hata, uç durum testleri yazılırken ortaya çıktı (#56). O görevde `nutrition.py`'nin
+  değiştirilmemesini istediğim için Claude kodu düzeltmeden durumu bana raporladı. Ayrı bir dalda
+  `math.isfinite` kontrolü ve 9 test eklendi (#57).
+- **Ders:** YZ'nin yazdığı kod testleri geçse bile, uç durumlar test edilmeden güvenilir değil.
+
+### 6. Ödev şablonuna uymayan başlıklar: mimari doküman — Beyza (K2)
+
+- **Ne oldu:** Claude mimari dokümanı yazarken bölüm başlıklarını kendi kararıyla numaralandırdı
+  ("1. Sistem Genel Bakış", "6. Mimari Kararlar").
+- **Neden sorun:** Ödev, otomatik değerlendirme için başlıkları birebir istiyordu: "Sistem
+  Mimarisi", "Veritabanı Şeması (ERD)", "API Özeti", "Mimari Kararlar (ADR)". Fark edilmeseydi
+  bu bölümler değerlendirmede bulunamayabilirdi.
+- **Müdahale:** Dokümanı ödev dosyasıyla karşılaştırınca fark ettim; başlıkları ve bölüm sırasını
+  şablona göre düzelttirdim (#53).
+- **Ders:** Birebir uyulması gereken bir şablon varsa çıktıyı ödev dosyasıyla karşılaştırmak
+  gerekiyor.
 
 <!--
 Ekip için kalıp — kopyalayıp kendi bölümüne yapıştır:
