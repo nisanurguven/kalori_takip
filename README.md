@@ -100,4 +100,5 @@ AGENTS.md       YZ asistanı kuralları
 - [01_PRD.md](docs/01_PRD.md) — ürün gereksinimleri ve biyolojik temel
 - [02_ARCHITECTURE.md](docs/02_ARCHITECTURE.md) — mimari, ERD, API tablosu, ADR'ler
 - [03_AI_WORKFLOW.md](docs/03_AI_WORKFLOW.md) — YZ ile geliştirme süreci
+- [04_TEST_REPORT.md](docs/04_TEST_REPORT.md) — test sonuçları ve kapsam
 - [EKIP_REHBERI.md](docs/EKIP_REHBERI.md) — ekip başlangıç rehberi
