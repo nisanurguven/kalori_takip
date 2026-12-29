@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from src.api import users
+from src.api import summary, users
 from src.api.errors import register_error_handlers
 from src.config import get_settings
 from src.database import SessionLocal, init_db
@@ -32,6 +32,7 @@ app = FastAPI(title=settings.app_name, lifespan=lifespan)
 register_request_logging(app)
 register_error_handlers(app)
 app.include_router(users.router)
+app.include_router(summary.router)
 
 
 @app.get("/health")
