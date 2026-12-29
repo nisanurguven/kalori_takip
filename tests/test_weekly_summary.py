@@ -121,6 +121,25 @@ def test_weekly_summary_defaults_to_today(client, user):
     assert response.json()["end_date"] == dt.date.today().isoformat()
 
 
+def test_weekly_summary_negative_target_returns_400(client, db):
+    # BMR 30×10 + 120×6,25 − 100×5 − 161 = 389; ×1,2 = 466,8; −500 → hedef 0'ın altında
+    user = User(
+        age=100,
+        sex="female",
+        weight_kg=30,
+        height_cm=120,
+        activity_level="sedentary",
+        goal="lose",
+    )
+    db.add(user)
+    db.commit()
+
+    response = get_weekly(client, user.id)
+
+    assert response.status_code == 400
+    assert "enerji planı hesaplanamadı" in response.json()["detail"]
+
+
 def test_weekly_summary_unknown_user_returns_404(client, db):
     response = get_weekly(client, 999)
 

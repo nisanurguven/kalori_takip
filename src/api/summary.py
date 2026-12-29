@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from src.database import get_db
 from src.models import User
+from src.schemas import ErrorOut
 from src.services.nutrition import build_energy_plan
 from src.services.summary import weekly_calorie_totals
 
@@ -31,10 +32,6 @@ class WeeklySummaryOut(BaseModel):
     days: list[DayTotal]
 
 
-class ErrorOut(BaseModel):
-    detail: str
-
-
 RESPONSES: dict[int | str, dict[str, Any]] = {
     400: {"model": ErrorOut, "description": "Geçersiz girdi"},
     404: {"model": ErrorOut, "description": "Kullanıcı bulunamadı"},
@@ -53,14 +50,22 @@ def get_weekly_summary(
         raise HTTPException(status_code=404, detail="Kullanıcı bulunamadı.")
 
     days = weekly_calorie_totals(db, user_id, end_date or dt.date.today())
-    plan = build_energy_plan(
-        weight_kg=user.weight_kg,
-        height_cm=user.height_cm,
-        age=user.age,
-        sex=user.sex,
-        activity_level=user.activity_level,
-        goal=user.goal,
-    )
+    try:
+        plan = build_energy_plan(
+            weight_kg=user.weight_kg,
+            height_cm=user.height_cm,
+            age=user.age,
+            sex=user.sex,
+            activity_level=user.activity_level,
+            goal=user.goal,
+        )
+    except ValueError as exc:
+        # Çok düşük TDEE'de "lose" hedefi 0'ın altına iner; yakalanmazsa yanıt 500 olur.
+        raise HTTPException(
+            status_code=400,
+            detail="Bu profil için enerji planı hesaplanamadı. "
+            "Lütfen profil bilgilerini ve hedefi kontrol edin.",
+        ) from exc
     return {
         "user_id": user_id,
         "start_date": days[0]["date"],
