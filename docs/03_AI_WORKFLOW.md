@@ -179,8 +179,9 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
   onayladık.
 - **Neden sorun:** `main`'deki arayüz var olmayan API'leri çağırdı. Canlıda Bugün ve Haftalık
   sekmeleri hata verdi. CI yeşildi, çünkü arayüz ile API'nin uyumunu denetleyen bir test yoktu.
-- **Müdahale:** Hata, deploy sonrası canlı denemede görüldü. API'ler eklendi ve arayüzün kullandığı
-  yolların kayıtlı olduğunu doğrulayan `tests/test_frontend_routes.py` yazıldı (#72).
+- **Müdahale:** Deploy'dan sonra canlı siteyi deneyince hatayı fark ettim ve başarısız istekleri
+  raporladım. API'ler eklendi, arayüzün kullandığı yolların kayıtlı olduğunu doğrulayan
+  `tests/test_frontend_routes.py` yazıldı (#72).
 - **Ders:** CI'ın yeşil olması parçaların birlikte çalıştığını göstermez. YZ birleştirme önerdiğinde
   PR'ların birbirine bağımlılığını kendimiz de kontrol ediyor, deploy'dan sonra canlıyı deniyoruz.
 
