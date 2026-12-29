@@ -14,6 +14,7 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
 |---|---|---|
 | Claude Code (Anthropic, Claude modeli) | Nisanur (K1) | PRD ve AGENTS.md taslakları, GitHub iş panosu ve issue'ların hazırlanması, Pull Request incelemelerinde içerik kontrolü, git/GitHub adımlarının açıklanması, haftalık özet endpoint'i ve testleri, README |
 | Claude Code ve Claude (sohbet) | Beyza (K2) | Enerji hesaplamaları, hata yönetimi, veritabanı modelleri, profil API'si, günlük özet API'si, testler, mimari doküman |
+| ChatGPT (OpenAI) | Yağız (K3) | TürKomp verilerinin hazırlanması, besin arama ve öğün API'leri, veri doğrulama testleri |
 | Claude | Semanur (K4) | Arayüz ve grafikler |
 | Claude Code | Yasin (K5) | Entegrasyon testleri, test raporu, Pull Request incelemeleri, birleştirme çakışmalarının çözümü, arayüz düzeltmeleri |
 
@@ -89,6 +90,15 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
 - **Sonuç:** Günlük makro pasta grafiği, hedef / alınan / kalan kalori çubuğu ve hedef çizgili
   7 günlük kalori grafiği (#63).
 - **Neden işe yaradı:** İstek tek bir işe, grafiklere odaklıydı.
+
+### 7. Türkçe karakterlerle besin arama — Yağız (K3)
+
+- **İstek (özet):** Besin aramasında büyük ve küçük harf farkını ve Türkçe karakterleri
+  göz ardı et. Olmayan bir besinin ayrıntısı istendiğinde 404 döndür. İki endpoint'i de test et.
+- **Sonuç:** #61'de `corbasi` ve `ÇORBASI` aramalarının ikisi de testteki “Mercimek çorbası”
+  kaydını buldu. Besin adı sonuçta Türkçe karakterleriyle kaldı.
+- **Neden işe yaradı:** Aynı besini farklı yazımlarla arayınca sonuçları doğrudan
+  karşılaştırabildim. Özellikle “ı” ve “i” farkını bu örnekle kontrol ettim.
 
 ### Nerede hız kazandık
 
@@ -200,6 +210,18 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
 - **Müdahale:** Yasin, #63'ü incelerken tarayıcıda fark etti. Ben müsait olmadığım için düzeltmeyi
   o ekledi (`localStorage`).
 - **Ders:** Arayüzü yalnızca açıkken değil, sekmeyi kapatıp yeniden açarak da deniyoruz.
+
+### 9. Enerji kontrolünde lifin atlanması — Yağız (K3)
+
+- **Ne oldu:** YZ ilk kontrolde yalnızca protein, karbonhidrat ve yağdan gelen enerjiyi
+  topladı. Kuru yeşil mercimek için 100 g başına 246,76 kcal buldu. TürKomp'taki değer 299 kcal idi.
+- **Neden sorun:** Aradaki %17,5 fark, #35'teki %15 sınırını aşıyordu. Bu yüzden doğru bir
+  kaydı hatalı sanabilirdik.
+- **Müdahale:** TürKomp'taki toplam diyet lifi değerini de hesaba kattım. 25,99 g lifin
+  katkısını ekleyince sonuç `246,76 + 25,99 × 2 = 298,74` kcal oldu. #62'deki
+  `test_energy_matches_macros` testi, lif verisi bulunan kayıtlarda bu katkıyı da hesaba katıyor.
+- **Ders:** Bir kayıt tolerans sınırını aştığında önce kaynakta hangi besin öğelerinin ayrı
+  raporlandığını kontrol ediyorum.
 
 <!--
 Ekip için kalıp — kopyalayıp kendi bölümüne yapıştır:
