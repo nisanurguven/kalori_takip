@@ -36,25 +36,25 @@
     },
     {
       "name": "Beyza Gülsüm Demir",
-      "student_id": "DOLDURULACAK",
+      "student_id": "242802037",
       "github_username": "beyza4235",
       "role": "Backend - Hesaplama & Profil"
     },
     {
-      "name": "DOLDURULACAK",
-      "student_id": "DOLDURULACAK",
+      "name": "Yağız Belyan Çelik",
+      "student_id": "242804005",
       "github_username": "belyan25",
       "role": "Veritabanı & Besin Verisi"
     },
     {
       "name": "Semanur Kuzu",
-      "student_id": "DOLDURULACAK",
+      "student_id": "242802079",
       "github_username": "Semanurkzu",
       "role": "Frontend & Grafikler"
     },
     {
-      "name": "Yasin DOLDURULACAK",
-      "student_id": "DOLDURULACAK",
+      "name": "Yasin Dikbaş",
+      "student_id": "242802021",
       "github_username": "Yasin-Dikbas",
       "role": "DevOps & Test"
     }
