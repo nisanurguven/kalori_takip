@@ -1,7 +1,7 @@
 # Mimari Doküman — Kalori Takip
 
-> **Durum:** Güncel. Veritabanı, besin verisi, profil, besin, öğün ve haftalık özet API'leri ile arayüz
-> `main` dalındadır. Günlük özet endpoint'i (`/api/summary/daily`) #69 ile eklenecektir.
+> **Durum:** Güncel. Veritabanı, besin verisi, profil, besin, öğün, günlük ve haftalık özet API'leri ile
+> arayüz `main` dalındadır.
 > Gereksinimler: [01_PRD.md](01_PRD.md).
 
 ## Sistem Mimarisi
@@ -127,7 +127,7 @@ erDiagram
 
 ## API Özeti
 
-"(#69)" işaretli endpoint henüz `main` dalında değildir; #69 birleşince eklenecektir.
+Tablodaki tüm endpoint'ler `main` dalındadır.
 
 | Metot | Yol | Açıklama | Başarı kodu | Hata kodları | Sahibi |
 |---|---|---|---|---|---|
@@ -136,7 +136,7 @@ erDiagram
 | GET | `/api/users/{user_id}` | Profili getirir | 200 | 400, 404, 500 | K2 |
 | PUT | `/api/users/{user_id}` | Profilin tamamını günceller | 200 | 400, 404, 500 | K2 |
 | GET | `/api/users/{user_id}/energy-plan` | BMR, TDEE, hedef kalori ve makroları getirir | 200 | 400, 404, 500 | K2 |
-| GET | `/api/summary/daily?user_id=&date=` | Günün kalori ve makro toplamları, hedef, kalan kalori (#69) | 200 | 400, 404, 500 | K2 |
+| GET | `/api/summary/daily?user_id=&date=` | Günün kalori ve makro toplamları, hedef, kalan kalori | 200 | 400, 404, 500 | K2 |
 | GET | `/api/summary/weekly?user_id=&date=` | Son 7 günün günlük kalori toplamları ve hedef | 200 | 400, 404, 500 | K1 |
 | GET | `/api/foods?q=` | Besin arar; sonuç yoksa boş liste | 200 | 400, 500 | K3 |
 | GET | `/api/foods/{food_id}` | Besin detayını getirir | 200 | 400, 404, 500 | K3 |
