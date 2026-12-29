@@ -14,6 +14,8 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
 |---|---|---|
 | Claude Code (Anthropic, Claude modeli) | Nisanur (K1) | PRD ve AGENTS.md taslakları, GitHub iş panosu ve issue'ların hazırlanması, Pull Request incelemelerinde içerik kontrolü, git/GitHub adımlarının açıklanması, haftalık özet endpoint'i ve testleri, README |
 | Claude Code ve Claude (sohbet) | Beyza (K2) | Enerji hesaplamaları, hata yönetimi, veritabanı modelleri, profil API'si, günlük özet API'si, testler, mimari doküman |
+| Claude | Semanur (K4) | Arayüz ve grafikler |
+| Claude Code | Yasin (K5) | Entegrasyon testleri, test raporu, Pull Request incelemeleri, birleştirme çakışmalarının çözümü, arayüz düzeltmeleri |
 
 ## Başarılı Prompt Örnekleri
 
@@ -68,6 +70,25 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
 - **Neden işe yaradı:** Yasakları (main, sudo), alan adlarını ve beklenen sayısal sonucu açıkça
   yazdım. İlk denemede hata mesajları Türkçe karakter olmadan yazılmıştı ("Gecersiz",
   "olmalidir"); bunu kodu okurken fark edip bu prompt'a kural olarak ekledim.
+
+### 5. Canlıdaki hatanın nedenini buldurma — Yasin (K5)
+
+- **İstek (özet):** "Canlıda Bugün ve Haftalık sekmeleri hata veriyor, `GET /api/meals` 404 dönüyor.
+  Önce asıl nedeni bul: router kayıtlarını, birleşmemiş dalları ve açık PR'ları kontrol et.
+  Arayüzün çağırdığı bütün API yollarını backend ile karşılaştır. Eksikleri ayrı bir dalda düzelt,
+  test ekle, uygulamayı yerelde dene. Bana sormadan `main`'e push veya merge yapma."
+- **Sonuç:** Besin ve öğün API'lerinin `main`'e hiç girmediği bulundu. Eksik 4 yol eklendi, arayüzün
+  kullandığı 8 yolu denetleyen bir test yazıldı; toplam 254 test geçti (#72).
+- **Neden işe yaradı:** Çalışan ve çalışmayan istekler, yayındaki commit ve sınırlar açıkça
+  yazılmıştı. Olası nedenler "doğrulanmadı" diye belirtildiği için YZ tahmine göre kod yazmadı,
+  önce nedeni kontrol etti.
+
+### 6. Grafikler için arayüz — Semanur (K4)
+
+- **İstek (özet):** Claude'dan grafikler için arayüz istedim.
+- **Sonuç:** Günlük makro pasta grafiği, hedef / alınan / kalan kalori çubuğu ve hedef çizgili
+  7 günlük kalori grafiği (#63).
+- **Neden işe yaradı:** İstek tek bir işe, grafiklere odaklıydı.
 
 ### Nerede hız kazandık
 
@@ -158,6 +179,27 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
   şablona göre düzelttirdim (#53).
 - **Ders:** Birebir uyulması gereken bir şablon varsa çıktıyı ödev dosyasıyla karşılaştırmak
   gerekiyor.
+
+### 7. Yanlış birleştirme sırası: API'den önce arayüz — Yasin (K5)
+
+- **Ne oldu:** Claude önce arayüzün (#63) öğün API'sinden (#61) sonra birleşmesi gerektiğini yazdı.
+  Birkaç adım sonra kendi sırasına uymadı ve #61 hazır değilken #63'ü birleştirmeyi önerdi; biz de
+  onayladık.
+- **Neden sorun:** `main`'deki arayüz var olmayan API'leri çağırdı. Canlıda Bugün ve Haftalık
+  sekmeleri hata verdi. CI yeşildi, çünkü arayüz ile API'nin uyumunu denetleyen bir test yoktu.
+- **Müdahale:** Deploy'dan sonra canlı siteyi deneyince hatayı fark ettim ve başarısız istekleri
+  raporladım. API'ler eklendi, arayüzün kullandığı yolların kayıtlı olduğunu doğrulayan
+  `tests/test_frontend_routes.py` yazıldı (#72).
+- **Ders:** CI'ın yeşil olması parçaların birlikte çalıştığını göstermez. YZ birleştirme önerdiğinde
+  PR'ların birbirine bağımlılığını kendimiz de kontrol ediyor, deploy'dan sonra canlıyı deniyoruz.
+
+### 8. Sekme kapanınca kaybolan profil — Semanur (K4)
+
+- **Ne oldu:** Claude'un yazdığı arayüz kodu kullanıcı kimliğini `sessionStorage`'da tuttu.
+- **Neden sorun:** Sekme kapanınca profil kayboluyor, eski öğünlere ulaşılamıyordu.
+- **Müdahale:** Yasin, #63'ü incelerken tarayıcıda fark etti. Ben müsait olmadığım için düzeltmeyi
+  o ekledi (`localStorage`).
+- **Ders:** Arayüzü yalnızca açıkken değil, sekmeyi kapatıp yeniden açarak da deniyoruz.
 
 <!--
 Ekip için kalıp — kopyalayıp kendi bölümüne yapıştır:
