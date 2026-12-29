@@ -9,7 +9,7 @@ from src.database import get_db
 from src.models import User
 from src.schemas import ErrorOut
 from src.services.nutrition import build_energy_plan
-from src.services.summary import weekly_calorie_totals
+from src.services.summary import daily_totals, weekly_calorie_totals
 
 router = APIRouter(prefix="/api/summary", tags=["summary"])
 
@@ -30,6 +30,22 @@ class WeeklySummaryOut(BaseModel):
     end_date: dt.date
     target_kcal: float
     days: list[DayTotal]
+
+
+class ConsumedOut(BaseModel):
+    kcal: float
+    protein_g: float
+    carbs_g: float
+    fat_g: float
+
+
+class DailySummaryOut(BaseModel):
+    user_id: int
+    date: dt.date
+    target_kcal: float
+    consumed: ConsumedOut
+    remaining_kcal: float
+    meal_count: int
 
 
 RESPONSES: dict[int | str, dict[str, Any]] = {
@@ -72,4 +88,43 @@ def get_weekly_summary(
         "end_date": days[-1]["date"],
         "target_kcal": plan["target_kcal"],
         "days": days,
+    }
+
+
+@router.get("/daily", response_model=DailySummaryOut, responses=RESPONSES)
+def get_daily_summary(
+    db: DbSession,
+    user_id: Annotated[int, Query(ge=1, le=MAX_ID)],
+    day: Annotated[dt.date | None, Query(alias="date")] = None,
+) -> dict[str, Any]:
+    """Günün (varsayılan bugün) kalori ve makro toplamlarını, hedefi ve kalan kaloriyi döndürür."""
+    user = db.get(User, user_id)
+    if user is None:
+        raise HTTPException(status_code=404, detail="Kullanıcı bulunamadı.")
+
+    try:
+        plan = build_energy_plan(
+            weight_kg=user.weight_kg,
+            height_cm=user.height_cm,
+            age=user.age,
+            sex=user.sex,
+            activity_level=user.activity_level,
+            goal=user.goal,
+        )
+    except ValueError as exc:
+        # Çok düşük TDEE'de "lose" hedefi 0'ın altına iner; yakalanmazsa yanıt 500 olur.
+        raise HTTPException(
+            status_code=400,
+            detail="Bu profil için enerji planı hesaplanamadı. "
+            "Lütfen profil bilgilerini ve hedefi kontrol edin.",
+        ) from exc
+
+    day = day or dt.date.today()
+    totals = daily_totals(db, user_id, day)
+    return {
+        "user_id": user_id,
+        "date": day,
+        "target_kcal": plan["target_kcal"],
+        "remaining_kcal": round(plan["target_kcal"] - totals["consumed"]["kcal"], 1),
+        **totals,
     }
