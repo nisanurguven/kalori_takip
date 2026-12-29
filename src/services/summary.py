@@ -1,4 +1,4 @@
-"""Öğün kayıtlarından günlük kalori toplamları."""
+"""Öğün kayıtlarından günlük ve haftalık toplamlar."""
 
 import datetime as dt
 
@@ -26,3 +26,31 @@ def weekly_calorie_totals(db: Session, user_id: int, end: dt.date) -> list[dict]
     totals = dict(rows)
     days = [start + dt.timedelta(days=offset) for offset in range(WEEK_DAYS)]
     return [{"date": day, "kcal": round(totals.get(day, 0.0), 1)} for day in days]
+
+
+def daily_totals(db: Session, user_id: int, day: dt.date) -> dict:
+    """Günün kalori ve makro toplamlarını ve öğün kaydı sayısını döndürür.
+
+    Öğün girilmeyen günde tüm değerler 0'dır.
+    """
+    # Besin değerleri 100 g içindir.
+    kcal, protein_g, carbs_g, fat_g, meal_count = db.execute(
+        select(
+            func.sum(Food.kcal * MealEntry.grams / 100),
+            func.sum(Food.protein_g * MealEntry.grams / 100),
+            func.sum(Food.carbs_g * MealEntry.grams / 100),
+            func.sum(Food.fat_g * MealEntry.grams / 100),
+            func.count(MealEntry.id),
+        )
+        .join(Food, MealEntry.food_id == Food.id)
+        .where(MealEntry.user_id == user_id, MealEntry.date == day)
+    ).one()
+    return {
+        "consumed": {
+            "kcal": round(kcal or 0.0, 1),
+            "protein_g": round(protein_g or 0.0, 1),
+            "carbs_g": round(carbs_g or 0.0, 1),
+            "fat_g": round(fat_g or 0.0, 1),
+        },
+        "meal_count": meal_count,
+    }
