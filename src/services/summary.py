@@ -8,6 +8,8 @@ from sqlalchemy.orm import Session
 from src.models import Food, MealEntry
 
 WEEK_DAYS = 7
+MEAL_TYPES = ("breakfast", "lunch", "dinner", "snack")
+NUTRIENTS = ("kcal", "protein_g", "carbs_g", "fat_g")
 
 
 def weekly_calorie_totals(db: Session, user_id: int, end: dt.date) -> list[dict]:
@@ -29,28 +31,30 @@ def weekly_calorie_totals(db: Session, user_id: int, end: dt.date) -> list[dict]
 
 
 def daily_totals(db: Session, user_id: int, day: dt.date) -> dict:
-    """Günün kalori ve makro toplamlarını ve öğün kaydı sayısını döndürür.
+    """Günün kalori ve makro toplamlarını, öğün bazında dökümünü ve kayıt sayısını döndürür.
 
-    Öğün girilmeyen günde tüm değerler 0'dır.
+    Öğün girilmeyen günde tüm değerler 0'dır; dökümde dört öğün tipi her zaman bulunur.
     """
     # Besin değerleri 100 g içindir.
-    kcal, protein_g, carbs_g, fat_g, meal_count = db.execute(
+    rows = db.execute(
         select(
-            func.sum(Food.kcal * MealEntry.grams / 100),
-            func.sum(Food.protein_g * MealEntry.grams / 100),
-            func.sum(Food.carbs_g * MealEntry.grams / 100),
-            func.sum(Food.fat_g * MealEntry.grams / 100),
+            MealEntry.meal_type,
             func.count(MealEntry.id),
+            *(func.sum(getattr(Food, name) * MealEntry.grams / 100) for name in NUTRIENTS),
         )
         .join(Food, MealEntry.food_id == Food.id)
         .where(MealEntry.user_id == user_id, MealEntry.date == day)
-    ).one()
+        .group_by(MealEntry.meal_type)
+    ).all()
+    sums = {meal_type: values for meal_type, _, *values in rows}
+    no_meal = [0.0] * len(NUTRIENTS)
     return {
-        "consumed": {
-            "kcal": round(kcal or 0.0, 1),
-            "protein_g": round(protein_g or 0.0, 1),
-            "carbs_g": round(carbs_g or 0.0, 1),
-            "fat_g": round(fat_g or 0.0, 1),
-        },
-        "meal_count": meal_count,
+        # Yuvarlama en sonda yapılır; günlük toplam yuvarlanmış öğünlerden hesaplanmaz.
+        "consumed": _rounded([sum(column) for column in zip(no_meal, *sums.values(), strict=True)]),
+        "by_meal": {kind: _rounded(sums.get(kind, no_meal)) for kind in MEAL_TYPES},
+        "meal_count": sum(count for _, count, *_ in rows),
     }
+
+
+def _rounded(values: list[float]) -> dict[str, float]:
+    return {name: round(value, 1) for name, value in zip(NUTRIENTS, values, strict=True)}
