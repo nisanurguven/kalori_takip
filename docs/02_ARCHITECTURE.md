@@ -136,7 +136,7 @@ Tablodaki tüm endpoint'ler `main` dalındadır.
 | GET | `/api/users/{user_id}` | Profili getirir | 200 | 400, 404, 500 | K2 |
 | PUT | `/api/users/{user_id}` | Profilin tamamını günceller | 200 | 400, 404, 500 | K2 |
 | GET | `/api/users/{user_id}/energy-plan` | BMR, TDEE, hedef kalori ve makroları getirir | 200 | 400, 404, 500 | K2 |
-| GET | `/api/summary/daily?user_id=&date=` | Günün kalori ve makro toplamları, hedef, kalan kalori | 200 | 400, 404, 500 | K2 |
+| GET | `/api/summary/daily?user_id=&date=` | Günün kalori ve makro toplamları, öğün bazında döküm, hedef, kalan kalori | 200 | 400, 404, 500 | K2 |
 | GET | `/api/summary/weekly?user_id=&date=` | Son 7 günün günlük kalori toplamları ve hedef | 200 | 400, 404, 500 | K1 |
 | GET | `/api/foods?q=` | Besin arar; sonuç yoksa boş liste | 200 | 400, 500 | K3 |
 | GET | `/api/foods/{food_id}` | Besin detayını getirir | 200 | 400, 404, 500 | K3 |

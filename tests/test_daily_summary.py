@@ -10,6 +10,7 @@ from src.main import app
 from src.models import Food, MealEntry, User
 
 DAY = dt.date(2026, 12, 28)
+ZERO = {"kcal": 0, "protein_g": 0, "carbs_g": 0, "fat_g": 0}
 NOT_FOUND = {"detail": "Kullanıcı bulunamadı."}
 
 
@@ -56,8 +57,8 @@ def foods(db):
     return apple, bread
 
 
-def add_meal(db, user, food, grams, date):
-    db.add(MealEntry(user=user, food=food, grams=grams, meal_type="lunch", date=date))
+def add_meal(db, user, food, grams, date, meal_type="lunch"):
+    db.add(MealEntry(user=user, food=food, grams=grams, meal_type=meal_type, date=date))
     db.commit()
 
 
@@ -76,6 +77,7 @@ def test_daily_summary_totals_calories_and_macros(client, db, user, foods):
     assert response.status_code == 200
     body = response.json()
     consumed = body.pop("consumed")
+    by_meal = body.pop("by_meal")
     assert body == {
         "user_id": user.id,
         "date": "2026-12-28",
@@ -85,6 +87,40 @@ def test_daily_summary_totals_calories_and_macros(client, db, user, foods):
     }
     # Makrolar 1 ondalığa yuvarlanır.
     assert consumed == {"kcal": 316.0, "protein_g": 7.8, "carbs_g": 66.8, "fat_g": 3.0}
+    assert by_meal == {"breakfast": ZERO, "lunch": consumed, "dinner": ZERO, "snack": ZERO}
+
+
+def test_daily_summary_breaks_down_by_meal_type(client, db, user, foods):
+    apple, bread = foods
+    add_meal(db, user, bread, 80, DAY, "breakfast")
+    add_meal(db, user, apple, 100, DAY, "breakfast")
+    add_meal(db, user, bread, 100, DAY, "dinner")
+    add_meal(db, user, apple, 200, DAY, "snack")
+    add_meal(db, user, bread, 100, DAY - dt.timedelta(days=1), "lunch")
+
+    body = get_daily(client, user.id).json()
+
+    assert list(body["by_meal"]) == ["breakfast", "lunch", "dinner", "snack"]
+    assert body["by_meal"] == {
+        "breakfast": {"kcal": 264.0, "protein_g": 7.5, "carbs_g": 53.0, "fat_g": 2.8},
+        "lunch": ZERO,
+        "dinner": {"kcal": 265.0, "protein_g": 9.0, "carbs_g": 49.0, "fat_g": 3.2},
+        "snack": {"kcal": 104.0, "protein_g": 0.6, "carbs_g": 27.6, "fat_g": 0.4},
+    }
+    assert body["consumed"]["kcal"] == 633.0
+    assert body["meal_count"] == 4
+
+
+def test_daily_summary_total_is_not_built_from_rounded_meals(client, db, user, foods):
+    apple, _ = foods
+    # Her öğün 0,26 kcal → 0,3; gerçek toplam 0,78 → 0,8 (yuvarlananların toplamı 0,9 olurdu).
+    for meal_type in ("breakfast", "lunch", "dinner"):
+        add_meal(db, user, apple, 0.5, DAY, meal_type)
+
+    body = get_daily(client, user.id).json()
+
+    assert body["by_meal"]["lunch"]["kcal"] == 0.3
+    assert body["consumed"]["kcal"] == 0.8
 
 
 def test_daily_summary_empty_day_is_zero_and_remaining_equals_target(client, user):
@@ -92,7 +128,8 @@ def test_daily_summary_empty_day_is_zero_and_remaining_equals_target(client, use
 
     assert response.status_code == 200
     body = response.json()
-    assert body["consumed"] == {"kcal": 0, "protein_g": 0, "carbs_g": 0, "fat_g": 0}
+    assert body["consumed"] == ZERO
+    assert body["by_meal"] == dict.fromkeys(("breakfast", "lunch", "dinner", "snack"), ZERO)
     assert body["meal_count"] == 0
     assert body["remaining_kcal"] == body["target_kcal"] == 2085.1
 

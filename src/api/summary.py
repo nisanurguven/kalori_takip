@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
+from src.api.meals import MealType
 from src.database import get_db
 from src.models import User
 from src.schemas import ErrorOut
@@ -32,7 +33,7 @@ class WeeklySummaryOut(BaseModel):
     days: list[DayTotal]
 
 
-class ConsumedOut(BaseModel):
+class NutrientTotals(BaseModel):
     kcal: float
     protein_g: float
     carbs_g: float
@@ -43,7 +44,8 @@ class DailySummaryOut(BaseModel):
     user_id: int
     date: dt.date
     target_kcal: float
-    consumed: ConsumedOut
+    consumed: NutrientTotals
+    by_meal: dict[MealType, NutrientTotals]
     remaining_kcal: float
     meal_count: int
 
@@ -97,7 +99,7 @@ def get_daily_summary(
     user_id: Annotated[int, Query(ge=1, le=MAX_ID)],
     day: Annotated[dt.date | None, Query(alias="date")] = None,
 ) -> dict[str, Any]:
-    """Günün (varsayılan bugün) kalori ve makro toplamlarını, hedefi ve kalan kaloriyi döndürür."""
+    """Günün (varsayılan bugün) toplamlarını, öğün dökümünü, hedefi ve kalanı döndürür."""
     user = db.get(User, user_id)
     if user is None:
         raise HTTPException(status_code=404, detail="Kullanıcı bulunamadı.")
