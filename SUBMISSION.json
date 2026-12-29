@@ -3,12 +3,12 @@
   "live_url": "https://kalori-takip-6zqy.onrender.com",
   "health_endpoint": "https://kalori-takip-6zqy.onrender.com/health",
   "repo_url": "https://github.com/nisanurguven/kalori_takip",
-  "ci_run_url": "https://github.com/nisanurguven/kalori_takip/actions/runs/52499808647",
-  "demo_video_url": "DOLDURULACAK",
+  "ci_run_url": "https://github.com/nisanurguven/kalori_takip/actions/runs/52522580343",
+  "demo_video_url": "https://www.youtube.com/watch?v=M8TDIog7hxw",
   "demo_timestamps": {
-    "live_product_walkthrough": "DOLDURULACAK",
-    "core_logic_and_error_case": "DOLDURULACAK",
-    "ci_cd_and_ai_workflow": "DOLDURULACAK"
+    "live_product_walkthrough": "00:15",
+    "core_logic_and_error_case": "01:11",
+    "ci_cd_and_ai_workflow": "02:54"
   },
   "tech_stack": [
     "Python",
