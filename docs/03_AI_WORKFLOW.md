@@ -12,7 +12,7 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
 
 | Araç | Kullanan | Ne için kullanıldı |
 |---|---|---|
-| Claude Code (Anthropic, Claude modeli) | Nisanur (K1) | PRD ve AGENTS.md taslakları, GitHub iş panosu ve issue'ların hazırlanması, Pull Request incelemelerinde içerik kontrolü, git/GitHub adımlarının açıklanması |
+| Claude Code (Anthropic, Claude modeli) | Nisanur (K1) | PRD ve AGENTS.md taslakları, GitHub iş panosu ve issue'ların hazırlanması, Pull Request incelemelerinde içerik kontrolü, git/GitHub adımlarının açıklanması, haftalık özet endpoint'i ve testleri, README |
 
 ## Başarılı Prompt Örnekleri
 
@@ -41,6 +41,18 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
   olduğunu doğruladı.
 - **Neden işe yaradı:** Kuralları maddeler hâlinde verdik; YZ bunları mevcut koda ve klasör
   yapısına bakarak somut örneklerle (ör. `from src.config import get_settings`) açtı.
+
+### 3. Haftalık özet endpoint'i — Nisanur (K1)
+
+- **İstek (özet):** "`GET /api/summary/weekly?user_id=` endpoint'ini yaz: son 7 günün günlük
+  kalori toplamlarını döndürsün. Önce mevcut modellere (`src/models.py`) ve Beyza'nın profil
+  API'sindeki (#59) yapıya bak, aynı hata kodlarını ve Türkçe mesajları kullan. Başarılı ve
+  hatalı istekler için test yaz, `ruff` ve `pytest` geçsin."
+- **Sonuç:** Öğün girilmeyen günleri 0 kcal olarak dolduran, grafikteki hedef çizgisi için
+  `target_kcal` değerini de veren endpoint ve 10 test (#64).
+- **Neden işe yaradı:** YZ'den yazmadan önce mevcut kodu okumasını istedik. Böylece ekibin
+  kullandığı kalıpları (404 mesajı, kimlik sınırı, test veritabanı) kendisi uydurmadı, koddan
+  aldı. Testlerin geçmesini istemek, aşağıdaki 3. hatanın yakalanmasını sağladı.
 
 ### Nerede hız kazandık
 
@@ -82,6 +94,32 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
   onayladı; hesaplama kodunda (#49) aynı değerler kullanıldı.
 - **Ders:** YZ, eksik bilgiyi sormadan tahminle tamamlayabiliyor. Özellikle sayısal değerlerin
   kaynağını kontrol ediyor, emin olmadıklarımızı ekibe soruyoruz.
+
+### 3. Yanlış elle hesap: testte hedef kaloriyi yanlış yazması — Nisanur (K1)
+
+- **Ne oldu:** Haftalık özet testini yazarken YZ, örnek kullanıcının (25 yaş, kadın, 60 kg,
+  165 cm, orta hareketli) günlük hedefini "kafadan" 2071,2 kcal olarak teste yazdı. Doğru değer
+  `1345,25 × 1,55 = 2085,1` kcal; aynı örnek PRD'de de var.
+- **Neden sorun:** Kod doğruydu ama test yanlış bir sayı bekliyordu. Test "düzeltilsin" diye
+  kod bu yanlış sayıya uydurulsaydı hesaplama bozulacaktı.
+- **Müdahale:** `pytest` testi kırmızı verdi (`2085.1 == 2071.2`). Sayıyı PRD'deki formülle
+  elle hesaplayınca hatanın testte olduğu görüldü; kodu değil testi düzelttik ve testin içine
+  hesabın kendisini yorum olarak yazdık.
+- **Ders:** YZ'nin yazdığı beklenen değerler de kontrol edilmeli. Bir test kırıldığında önce
+  "kod mu yanlış, beklenen değer mi?" diye bakıyoruz.
+
+### 4. Dosyaya görünmeyen karakter eklemesi: README'deki Windows yolu — Nisanur (K1)
+
+- **Ne oldu:** README'ye kurulum adımlarını eklerken YZ metni bir Python betiğiyle dosyaya yazdı.
+  Betikteki `.venv\Scripts\activate` yolunda `\a` bir kaçış dizisi olarak okundu ve dosyaya
+  görünmeyen bir "zil" (BEL) karakteri girdi; satır `.venv\Scriptsctivate` gibi görünüyordu.
+- **Neden sorun:** Fark edilmeseydi Windows kullanan biri bu komutu kopyaladığında sanal ortamı
+  açamayacaktı.
+- **Müdahale:** Commit'ten önce değişen satırları `grep` ile kontrol ederken bozuk satır görüldü.
+  Görünmeyen karakter temizlendi ve satır karakter karakter (`od -c`) doğrulandıktan sonra commit
+  atıldı (#65).
+- **Ders:** YZ'nin dosyaya yazdığı her şeyi commit'ten önce `git diff` ile okuyoruz; özellikle
+  ters bölü (`\`) içeren yollar ve komutlar.
 
 <!--
 Ekip için kalıp — kopyalayıp kendi bölümüne yapıştır:
