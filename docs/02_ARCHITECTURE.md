@@ -1,8 +1,8 @@
 # Mimari Doküman — Kalori Takip
 
-> **Durum:** Taslak. Şu an `main` dalında `/health`, ayarlar, loglama, enerji hesapları
-> (`src/services/nutrition.py`) ve 400 + Türkçe hata mesajları (`src/api/errors.py`) var. Veritabanı,
-> besin/öğün/profil endpoint'leri ve arayüz geliştirme aşamasında. Gereksinimler: [01_PRD.md](01_PRD.md).
+> **Durum:** Güncel. Veritabanı, besin verisi, profil, besin, öğün ve haftalık özet API'leri ile arayüz
+> `main` dalındadır. Günlük özet endpoint'i (`/api/summary/daily`) #69 ile eklenecektir.
+> Gereksinimler: [01_PRD.md](01_PRD.md).
 
 ## Sistem Mimarisi
 
@@ -36,7 +36,7 @@ flowchart LR
 ```text
 kalori_takip/
 ├── .github/workflows/ci.yml   # CI: ruff + pytest
-├── data/                      # Besin verisi (foods.json eklenecek)
+├── data/                      # Besin verisi (foods.json)
 ├── docs/                      # PRD, mimari, ekip rehberi
 ├── src/
 │   ├── main.py                # FastAPI uygulaması, /health, /static
@@ -51,8 +51,8 @@ kalori_takip/
 └── requirements.txt           # Sürümü sabit bağımlılıklar
 ```
 
-`src/services` altında enerji hesapları (`nutrition.py`), `src/api` altında hata yönetimi (`errors.py`)
-bulunur. Endpoint dosyaları, `src/static` ve `data` ilgili görevlerle dolacaktır.
+`src/services` altında enerji hesapları (`nutrition.py`) ve özet hesapları (`summary.py`), `src/api` altında
+endpoint dosyaları (`users.py`, `foods.py`, `meals.py`, `summary.py`) ve hata yönetimi (`errors.py`) bulunur.
 Temel kural: endpoint dosyaları yalnızca istek ve yanıtla ilgilenir, hesaplamalar `src/services` altında durur.
 
 ### Hesaplama Akışı
@@ -76,7 +76,7 @@ flowchart LR
 hedef ≈ 2085,1 kcal → protein 130,3 g, karbonhidrat 260,6 g, yağ 57,9 g.
 
 - Ara değerler yuvarlanmadan aktarılır; yalnızca sonuçlar 1 ondalığa yuvarlanır.
-- Geçersiz girdide `ValueError` fırlatılır; API katmanı bunu 400'e çevirecektir.
+- Geçersiz girdide `ValueError` fırlatılır; API katmanı bunu 400'e çevirir.
 
 ## Veritabanı Şeması (ERD)
 
@@ -127,7 +127,7 @@ erDiagram
 
 ## API Özeti
 
-"(PR #...)" işaretli endpoint'ler henüz `main` dalında değildir; ilgili PR birleşince eklenecektir.
+"(#69)" işaretli endpoint henüz `main` dalında değildir; #69 birleşince eklenecektir.
 
 | Metot | Yol | Açıklama | Başarı kodu | Hata kodları | Sahibi |
 |---|---|---|---|---|---|
@@ -136,13 +136,13 @@ erDiagram
 | GET | `/api/users/{user_id}` | Profili getirir | 200 | 400, 404, 500 | K2 |
 | PUT | `/api/users/{user_id}` | Profilin tamamını günceller | 200 | 400, 404, 500 | K2 |
 | GET | `/api/users/{user_id}/energy-plan` | BMR, TDEE, hedef kalori ve makroları getirir | 200 | 400, 404, 500 | K2 |
-| GET | `/api/summary/daily?user_id=&date=` | Günün kalori ve makro toplamları, hedef, kalan kalori (PR #69) | 200 | 400, 404, 500 | K2 |
-| GET | `/api/summary/weekly?user_id=&date=` | Son 7 günün günlük kalori toplamları ve hedef (PR #64) | 200 | 400, 404, 500 | K1 |
-| GET | `/api/foods?q=` | Besin arar; sonuç yoksa boş liste (PR #61) | 200 | 400, 500 | K3 |
-| GET | `/api/foods/{food_id}` | Besin detayını getirir (PR #61) | 200 | 400, 404, 500 | K3 |
-| POST | `/api/meals` | Öğün ekler (PR #61) | 201 | 400, 404, 500 | K3 |
-| GET | `/api/meals?user_id=&date=&grouped=` | Günün öğünlerini listeler (PR #61) | 200 | 400, 404, 500 | K3 |
-| DELETE | `/api/meals/{meal_id}` | Öğünü siler, gövde döndürmez (PR #61) | 204 | 400, 404, 500 | K3 |
+| GET | `/api/summary/daily?user_id=&date=` | Günün kalori ve makro toplamları, hedef, kalan kalori (#69) | 200 | 400, 404, 500 | K2 |
+| GET | `/api/summary/weekly?user_id=&date=` | Son 7 günün günlük kalori toplamları ve hedef | 200 | 400, 404, 500 | K1 |
+| GET | `/api/foods?q=` | Besin arar; sonuç yoksa boş liste | 200 | 400, 500 | K3 |
+| GET | `/api/foods/{food_id}` | Besin detayını getirir | 200 | 400, 404, 500 | K3 |
+| POST | `/api/meals` | Öğün ekler | 201 | 400, 404, 500 | K3 |
+| GET | `/api/meals?user_id=&date=&grouped=` | Günün öğünlerini listeler | 200 | 400, 404, 500 | K3 |
+| DELETE | `/api/meals/{meal_id}` | Öğünü siler, gövde döndürmez | 204 | 400, 404, 500 | K3 |
 
 - `date` biçimi `YYYY-MM-DD`'dir. Günlük özette verilmezse bugün, haftalık özette verilmezse bugün biten
   7 gün kullanılır; `/api/meals` için zorunludur.
