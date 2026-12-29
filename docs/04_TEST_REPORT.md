@@ -75,12 +75,12 @@ Ardından <http://localhost:8000/health> adresi `{"status":"ok"}` döndürmelidi
 
 | Koşu | Tarih | Sonuç | Kapsam |
 |---|---|---|---|
-| [`main` CI koşusu](https://github.com/nisanurguven/kalori_takip/actions/runs/52521245553) (`45bea64`) | 29 Aralık 2026 | 277 test geçti, `ruff` temiz | %94 |
+| [`main` CI koşusu](https://github.com/nisanurguven/kalori_takip/actions/runs/52543044535) (`7819d3e`) | 29 Aralık 2026 | 279 test geçti, `ruff` temiz | %94 |
 
 Kapsamı %100'ün altında kalan dosyalar `src/api/errors.py` (%70, bazı hata mesajı türleri) ve
 `src/database.py` (%96).
 
-**Canlı ortam denemesi (29 Aralık 2026, sürüm `266ba7b`):** Canlı adres, Microsoft Edge'de geçici bir
+**Canlı ortam denemesi (29 Aralık 2026, sürüm `7819d3e`):** Canlı adres, Microsoft Edge'de geçici bir
 betikle masaüstü (1280 px) ve telefon (375 px) genişliğinde denendi. Fiziksel telefonda denenmedi.
 
 | Adım | Sonuç |
@@ -90,6 +90,7 @@ betikle masaüstü (1280 px) ve telefon (375 px) genişliğinde denendi. Fizikse
 | Haftalık sekmesi | Eklenen öğün ve günlük hedef göründü |
 | Öğünü silme | Kayıt listeden kalktı |
 | Kiloya `-5` yazma | Formda Türkçe uyarı, API'de 400: "kilo en az 30 olmalıdır." |
+| Günlük özet API'si: kahvaltıda 200 g, akşam 100 g mercimek çorbası | Kahvaltı 157,1 kcal, akşam 78,5 kcal, toplam 235,6 kcal |
 
 **Denemelerde bulunan ve düzeltilen hatalar**
 
