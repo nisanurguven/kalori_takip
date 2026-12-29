@@ -14,6 +14,7 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
 |---|---|---|
 | Claude Code (Anthropic, Claude modeli) | Nisanur (K1) | PRD ve AGENTS.md taslakları, GitHub iş panosu ve issue'ların hazırlanması, Pull Request incelemelerinde içerik kontrolü, git/GitHub adımlarının açıklanması, haftalık özet endpoint'i ve testleri, README |
 | Claude Code ve Claude (sohbet) | Beyza (K2) | Enerji hesaplamaları, hata yönetimi, veritabanı modelleri, profil API'si, günlük özet API'si, testler, mimari doküman |
+| Claude | Semanur (K4) | Arayüz ve grafikler |
 | Claude Code | Yasin (K5) | Entegrasyon testleri, test raporu, Pull Request incelemeleri, birleştirme çakışmalarının çözümü, arayüz düzeltmeleri |
 
 ## Başarılı Prompt Örnekleri
@@ -81,6 +82,13 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
 - **Neden işe yaradı:** Çalışan ve çalışmayan istekler, yayındaki commit ve sınırlar açıkça
   yazılmıştı. Olası nedenler "doğrulanmadı" diye belirtildiği için YZ tahmine göre kod yazmadı,
   önce nedeni kontrol etti.
+
+### 6. Grafikler için arayüz — Semanur (K4)
+
+- **İstek (özet):** Claude'dan grafikler için arayüz istedim.
+- **Sonuç:** Günlük makro pasta grafiği, hedef / alınan / kalan kalori çubuğu ve hedef çizgili
+  7 günlük kalori grafiği (#63).
+- **Neden işe yaradı:** İstek tek bir işe, grafiklere odaklıydı.
 
 ### Nerede hız kazandık
 
@@ -184,6 +192,14 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
   `tests/test_frontend_routes.py` yazıldı (#72).
 - **Ders:** CI'ın yeşil olması parçaların birlikte çalıştığını göstermez. YZ birleştirme önerdiğinde
   PR'ların birbirine bağımlılığını kendimiz de kontrol ediyor, deploy'dan sonra canlıyı deniyoruz.
+
+### 8. Sekme kapanınca kaybolan profil — Semanur (K4)
+
+- **Ne oldu:** Claude'un yazdığı arayüz kodu kullanıcı kimliğini `sessionStorage`'da tuttu.
+- **Neden sorun:** Sekme kapanınca profil kayboluyor, eski öğünlere ulaşılamıyordu.
+- **Müdahale:** Yasin, #63'ü incelerken tarayıcıda fark etti. Ben müsait olmadığım için düzeltmeyi
+  o ekledi (`localStorage`).
+- **Ders:** Arayüzü yalnızca açıkken değil, sekmeyi kapatıp yeniden açarak da deniyoruz.
 
 <!--
 Ekip için kalıp — kopyalayıp kendi bölümüne yapıştır:
