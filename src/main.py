@@ -9,8 +9,9 @@ from fastapi.staticfiles import StaticFiles
 from src.api import users
 from src.api.errors import register_error_handlers
 from src.config import get_settings
-from src.database import init_db
+from src.database import SessionLocal, init_db
 from src.logging_config import register_request_logging, setup_logging
+from src.seed import seed_foods
 
 STATIC_DIR = Path(__file__).parent / "static"
 
@@ -22,6 +23,8 @@ setup_logging(settings.log_level)
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     # Render'da veritabanı her deploy'da sıfırlandığı için tablolar açılışta oluşturulur.
     init_db()
+    with SessionLocal.begin() as db:
+        seed_foods(db)
     yield
 
 
