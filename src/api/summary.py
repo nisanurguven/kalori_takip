@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from src.database import get_db
 from src.models import User
+from src.schemas import ErrorOut
 from src.services.nutrition import build_energy_plan
 from src.services.summary import daily_totals, weekly_calorie_totals
 
@@ -47,14 +48,47 @@ class DailySummaryOut(BaseModel):
     meal_count: int
 
 
-class ErrorOut(BaseModel):
-    detail: str
-
-
 RESPONSES: dict[int | str, dict[str, Any]] = {
     400: {"model": ErrorOut, "description": "Geçersiz girdi"},
     404: {"model": ErrorOut, "description": "Kullanıcı bulunamadı"},
 }
+
+
+@router.get("/weekly", response_model=WeeklySummaryOut, responses=RESPONSES)
+def get_weekly_summary(
+    db: DbSession,
+    user_id: Annotated[int, Query(ge=1, le=MAX_ID)],
+    end_date: Annotated[dt.date | None, Query(alias="date")] = None,
+) -> dict[str, Any]:
+    """Bitiş günü (varsayılan bugün) dahil son 7 günün günlük kalori toplamlarını döndürür."""
+    user = db.get(User, user_id)
+    if user is None:
+        raise HTTPException(status_code=404, detail="Kullanıcı bulunamadı.")
+
+    days = weekly_calorie_totals(db, user_id, end_date or dt.date.today())
+    try:
+        plan = build_energy_plan(
+            weight_kg=user.weight_kg,
+            height_cm=user.height_cm,
+            age=user.age,
+            sex=user.sex,
+            activity_level=user.activity_level,
+            goal=user.goal,
+        )
+    except ValueError as exc:
+        # Çok düşük TDEE'de "lose" hedefi 0'ın altına iner; yakalanmazsa yanıt 500 olur.
+        raise HTTPException(
+            status_code=400,
+            detail="Bu profil için enerji planı hesaplanamadı. "
+            "Lütfen profil bilgilerini ve hedefi kontrol edin.",
+        ) from exc
+    return {
+        "user_id": user_id,
+        "start_date": days[0]["date"],
+        "end_date": days[-1]["date"],
+        "target_kcal": plan["target_kcal"],
+        "days": days,
+    }
 
 
 @router.get("/daily", response_model=DailySummaryOut, responses=RESPONSES)
@@ -93,33 +127,4 @@ def get_daily_summary(
         "target_kcal": plan["target_kcal"],
         "remaining_kcal": round(plan["target_kcal"] - totals["consumed"]["kcal"], 1),
         **totals,
-    }
-
-
-@router.get("/weekly", response_model=WeeklySummaryOut, responses=RESPONSES)
-def get_weekly_summary(
-    db: DbSession,
-    user_id: Annotated[int, Query(ge=1, le=MAX_ID)],
-    end_date: Annotated[dt.date | None, Query(alias="date")] = None,
-) -> dict[str, Any]:
-    """Bitiş günü (varsayılan bugün) dahil son 7 günün günlük kalori toplamlarını döndürür."""
-    user = db.get(User, user_id)
-    if user is None:
-        raise HTTPException(status_code=404, detail="Kullanıcı bulunamadı.")
-
-    days = weekly_calorie_totals(db, user_id, end_date or dt.date.today())
-    plan = build_energy_plan(
-        weight_kg=user.weight_kg,
-        height_cm=user.height_cm,
-        age=user.age,
-        sex=user.sex,
-        activity_level=user.activity_level,
-        goal=user.goal,
-    )
-    return {
-        "user_id": user_id,
-        "start_date": days[0]["date"],
-        "end_date": days[-1]["date"],
-        "target_kcal": plan["target_kcal"],
-        "days": days,
     }

@@ -10,6 +10,24 @@ from src.models import Food, MealEntry
 WEEK_DAYS = 7
 
 
+def weekly_calorie_totals(db: Session, user_id: int, end: dt.date) -> list[dict]:
+    """Bitiş günü dahil son 7 günün kalori toplamlarını eski günden yeniye döndürür.
+
+    Öğün girilmeyen günler 0 kcal olarak listelenir; grafik her zaman 7 çubuk çizer.
+    """
+    start = end - dt.timedelta(days=WEEK_DAYS - 1)
+    # Besin değerleri 100 g içindir.
+    rows = db.execute(
+        select(MealEntry.date, func.sum(Food.kcal * MealEntry.grams / 100))
+        .join(Food, MealEntry.food_id == Food.id)
+        .where(MealEntry.user_id == user_id, MealEntry.date.between(start, end))
+        .group_by(MealEntry.date)
+    ).all()
+    totals = dict(rows)
+    days = [start + dt.timedelta(days=offset) for offset in range(WEEK_DAYS)]
+    return [{"date": day, "kcal": round(totals.get(day, 0.0), 1)} for day in days]
+
+
 def daily_totals(db: Session, user_id: int, day: dt.date) -> dict:
     """Günün kalori ve makro toplamlarını ve öğün kaydı sayısını döndürür.
 
@@ -36,21 +54,3 @@ def daily_totals(db: Session, user_id: int, day: dt.date) -> dict:
         },
         "meal_count": meal_count,
     }
-
-
-def weekly_calorie_totals(db: Session, user_id: int, end: dt.date) -> list[dict]:
-    """Bitiş günü dahil son 7 günün kalori toplamlarını eski günden yeniye döndürür.
-
-    Öğün girilmeyen günler 0 kcal olarak listelenir; grafik her zaman 7 çubuk çizer.
-    """
-    start = end - dt.timedelta(days=WEEK_DAYS - 1)
-    # Besin değerleri 100 g içindir.
-    rows = db.execute(
-        select(MealEntry.date, func.sum(Food.kcal * MealEntry.grams / 100))
-        .join(Food, MealEntry.food_id == Food.id)
-        .where(MealEntry.user_id == user_id, MealEntry.date.between(start, end))
-        .group_by(MealEntry.date)
-    ).all()
-    totals = dict(rows)
-    days = [start + dt.timedelta(days=offset) for offset in range(WEEK_DAYS)]
-    return [{"date": day, "kcal": round(totals.get(day, 0.0), 1)} for day in days]
