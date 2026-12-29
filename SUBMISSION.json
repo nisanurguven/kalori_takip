@@ -3,20 +3,60 @@
   "live_url": "https://kalori-takip-6zqy.onrender.com",
   "health_endpoint": "https://kalori-takip-6zqy.onrender.com/health",
   "repo_url": "https://github.com/nisanurguven/kalori_takip",
-  "ci_run_url": "https://github.com/nisanurguven/kalori_takip/actions/runs/52101811253",
+  "ci_run_url": "https://github.com/nisanurguven/kalori_takip/actions/runs/52499808647",
   "demo_video_url": "DOLDURULACAK",
   "demo_timestamps": {
     "live_product_walkthrough": "DOLDURULACAK",
     "core_logic_and_error_case": "DOLDURULACAK",
     "ci_cd_and_ai_workflow": "DOLDURULACAK"
   },
-  "tech_stack": ["Python", "FastAPI", "SQLAlchemy", "SQLite", "HTML/CSS/JavaScript", "Chart.js", "pytest", "Ruff", "Docker", "GitHub Actions", "Render"],
-  "ai_tools_used": ["Claude Code"],
+  "tech_stack": [
+    "Python",
+    "FastAPI",
+    "SQLAlchemy",
+    "SQLite",
+    "HTML/CSS/JavaScript",
+    "Chart.js",
+    "pytest",
+    "Ruff",
+    "Docker",
+    "GitHub Actions",
+    "Render"
+  ],
+  "ai_tools_used": [
+    "Claude Code",
+    "Claude"
+  ],
   "team_members": [
-    { "name": "Nisanur DOLDURULACAK", "student_id": "DOLDURULACAK", "github_username": "nisanurguven", "role": "Proje Yöneticisi & Dokümantasyon" },
-    { "name": "Beyza Demir", "student_id": "DOLDURULACAK", "github_username": "beyza4235", "role": "Backend - Hesaplama & Profil" },
-    { "name": "DOLDURULACAK", "student_id": "DOLDURULACAK", "github_username": "belyan25", "role": "Veritabanı & Besin Verisi" },
-    { "name": "Semanur DOLDURULACAK", "student_id": "DOLDURULACAK", "github_username": "Semanurkzu", "role": "Frontend & Grafikler" },
-    { "name": "Yasin DOLDURULACAK", "student_id": "DOLDURULACAK", "github_username": "Yasin-Dikbas", "role": "DevOps & Test" }
+    {
+      "name": "Nisanur Güven",
+      "student_id": "242802070",
+      "github_username": "nisanurguven",
+      "role": "Proje Yöneticisi & Dokümantasyon"
+    },
+    {
+      "name": "Beyza Gülsüm Demir",
+      "student_id": "DOLDURULACAK",
+      "github_username": "beyza4235",
+      "role": "Backend - Hesaplama & Profil"
+    },
+    {
+      "name": "DOLDURULACAK",
+      "student_id": "DOLDURULACAK",
+      "github_username": "belyan25",
+      "role": "Veritabanı & Besin Verisi"
+    },
+    {
+      "name": "Semanur Kuzu",
+      "student_id": "DOLDURULACAK",
+      "github_username": "Semanurkzu",
+      "role": "Frontend & Grafikler"
+    },
+    {
+      "name": "Yasin DOLDURULACAK",
+      "student_id": "DOLDURULACAK",
+      "github_username": "Yasin-Dikbas",
+      "role": "DevOps & Test"
+    }
   ]
 }
