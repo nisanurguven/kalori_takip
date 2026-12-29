@@ -4,7 +4,7 @@ const el = id => document.getElementById(id);
 const profile = el("profile-form");
 const meals = el("add-meal");
 const labels = { breakfast: "Kahvaltı", lunch: "Öğle", dinner: "Akşam", snack: "Ara öğün" };
-let userId = Number(sessionStorage.getItem("userId"));
+let userId = Number(localStorage.getItem("userId"));
 let target;
 let foods = [];
 let refreshId = 0;
@@ -85,12 +85,24 @@ async function loadPlan() {
   }
 }
 
+async function saveProfile(payload) {
+  if (userId) {
+    try {
+      return await api(`users/${userId}`, "PUT", payload);
+    } catch (error) {
+      // Sunucu sıfırlandıysa eski kayıt yoktur; profil yeniden oluşturulur.
+      if (error.status !== 404) throw error;
+    }
+  }
+  return api("users", "POST", payload);
+}
+
 onSubmit(profile, async () => {
   const payload = Object.fromEntries(new FormData(profile));
   for (const key of ["age", "weight_kg", "height_cm"]) payload[key] = Number(payload[key]);
-  const user = await api(userId ? `users/${userId}` : "users", userId ? "PUT" : "POST", payload);
+  const user = await saveProfile(payload);
   userId = user.id;
-  sessionStorage.setItem("userId", userId);
+  localStorage.setItem("userId", userId);
   profile.querySelector("button").textContent = "Güncelle";
   ++refreshId;
   target = null;
@@ -210,7 +222,9 @@ async function refresh() {
   }
   const today = new Date();
   const url = `meals?user_id=${userId}&date=`;
-  if (!target) await loadPlan();
+  let planError;
+  // Plan hesaplanamasa da öğünler gösterilir.
+  if (!target) await loadPlan().catch(error => { planError = error; });
   if (request !== refreshId) return;
   if (tab === "bugun") {
     const groups = await api(url + dateKey(today) + "&grouped=true");
@@ -225,8 +239,10 @@ async function refresh() {
       const label = day.toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit" });
       return { label, kcal: totals(entries).kcal };
     }));
-    if (request === refreshId) weekly(days, target);
+    if (request !== refreshId) return;
+    weekly(days, target);
   }
+  if (planError) notice(planError.message);
 }
 
 async function start() {
@@ -239,13 +255,13 @@ async function start() {
       profile.querySelector("button").textContent = "Güncelle";
     } catch (error) {
       if (error.status !== 404) throw error;
-      sessionStorage.removeItem("userId");
+      localStorage.removeItem("userId");
       userId = null;
       notice("Kayıtlı profil bulunamadı. Lütfen yeniden kaydedin.");
       return;
     }
   }
-  if (userId) await loadPlan();
+  if (userId) await loadPlan().catch(error => notice(error.message));
   await refresh();
 }
 

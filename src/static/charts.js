@@ -20,13 +20,18 @@ function draw(id, config) {
 
 export function daily(entries, target) {
   const { kcal, protein_g, carbs_g, fat_g } = totals(entries);
-  const remaining = target - kcal;
   const progress = document.getElementById("calories");
-  progress.max = target;
-  progress.value = kcal;
-  const status = remaining < 0 ? "Hedef aşımı" : "Kalan";
+  progress.hidden = !target;
   const values = document.getElementById("daily-values");
-  values.textContent = `Hedef ${fmt(target)} · Alınan ${fmt(kcal)} · ${status} ${fmt(Math.abs(remaining))} kcal`;
+  if (target) {
+    const remaining = target - kcal;
+    const status = remaining < 0 ? "Hedef aşımı" : "Kalan";
+    progress.max = target;
+    progress.value = kcal;
+    values.textContent = `Hedef ${fmt(target)} · Alınan ${fmt(kcal)} · ${status} ${fmt(Math.abs(remaining))} kcal`;
+  } else {
+    values.textContent = `Alınan ${fmt(kcal)} kcal`;
+  }
   const macros = [protein_g, carbs_g, fat_g];
   const names = ["Protein", "Karbonhidrat", "Yağ"];
   const labels = names.map((name, i) => `${name} ${fmt(macros[i])} g`);
@@ -56,14 +61,14 @@ export function weekly(days, target) {
   const labels = days.map(day => day.label);
   const values = days.map(day => day.kcal);
   document.getElementById("week-values").textContent = days
-    .map(day => `${day.label} ${fmt(day.kcal)} kcal`).join(" · ") + ` · Günlük hedef ${fmt(target)} kcal`;
+    .map(day => `${day.label} ${fmt(day.kcal)} kcal`).join(" · ") + (target ? ` · Günlük hedef ${fmt(target)} kcal` : "");
   draw("week", {
     type: "bar",
     data: {
       labels,
       datasets: [
-        { label: "Hedef (kcal)", data: labels.map(() => target), type: "line",
-          pointRadius: 0, borderColor: "#a44514", borderDash: [6, 4], borderWidth: 2 },
+        ...(target ? [{ label: "Hedef (kcal)", data: labels.map(() => target), type: "line",
+          pointRadius: 0, borderColor: "#a44514", borderDash: [6, 4], borderWidth: 2 }] : []),
         { label: "Alınan (kcal)", data: values, backgroundColor: "#257453", borderRadius: 5 }
       ]
     },
