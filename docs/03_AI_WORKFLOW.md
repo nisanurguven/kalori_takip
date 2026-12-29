@@ -13,6 +13,7 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
 | Araç | Kullanan | Ne için kullanıldı |
 |---|---|---|
 | Claude Code (Anthropic, Claude modeli) | Nisanur (K1) | PRD ve AGENTS.md taslakları, GitHub iş panosu ve issue'ların hazırlanması, Pull Request incelemelerinde içerik kontrolü, git/GitHub adımlarının açıklanması, haftalık özet endpoint'i ve testleri, README |
+| Claude Code ve Claude (sohbet) | Beyza (K2) | Enerji hesaplamaları, hata yönetimi, veritabanı modelleri, profil API'si, günlük özet API'si, testler, mimari doküman |
 
 ## Başarılı Prompt Örnekleri
 
@@ -53,6 +54,20 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
 - **Neden işe yaradı:** YZ'den yazmadan önce mevcut kodu okumasını istedik. Böylece ekibin
   kullandığı kalıpları (404 mesajı, kimlik sınırı, test veritabanı) kendisi uydurmadı, koddan
   aldı. Testlerin geçmesini istemek, aşağıdaki 3. hatanın yakalanmasını sağladı.
+
+### 4. Kuralları baştan yazılmış prompt: enerji hesaplamaları — Beyza (K2)
+
+- **İstek (özet):** "Ben K2'yim. Ekip rehberini (`EKIP_REHBERI.md`) oku ve kurallarına uy. main'e
+  asla commit/push yapma, sudo gerektiren komut çalıştırma. `nutrition.py` ve `test_nutrition.py`
+  dosyalarını yaz. Hata mesajları düzgün Türkçe olsun. `build_energy_plan` rehberdeki alan
+  adlarıyla düz sözlük döndürsün (`bmr`, `tdee`, `target_kcal`, `protein_g`, `carbs_g`, `fat_g`).
+  PRD örneğini test olarak ekle (kadın, 25 yaş, 60 kg, 165 cm → BMR 1345,25, TDEE ≈ 2085).
+  `pytest` ve `ruff` geçsin, 2 küçük commit at, push yapma."
+- **Sonuç:** BMR, TDEE, hedef kalori ve makro hesapları ile 23 test yazıldı; toplam 29 testin
+  hepsi ve `ruff` geçti, commit'ler istenen mesajlarla atıldı (#49).
+- **Neden işe yaradı:** Yasakları (main, sudo), alan adlarını ve beklenen sayısal sonucu açıkça
+  yazdım. İlk denemede hata mesajları Türkçe karakter olmadan yazılmıştı ("Gecersiz",
+  "olmalidir"); bunu kodu okurken fark edip bu prompt'a kural olarak ekledim.
 
 ### Nerede hız kazandık
 
@@ -120,6 +135,29 @@ YZ asistanlarına verdiğimiz proje kuralları `AGENTS.md` dosyasındadır.
   atıldı (#65).
 - **Ders:** YZ'nin dosyaya yazdığı her şeyi commit'ten önce `git diff` ile okuyoruz; özellikle
   ters bölü (`\`) içeren yollar ve komutlar.
+
+### 5. Geçersiz sayıları kabul eden hesaplama: NaN ve sonsuz — Beyza (K2)
+
+- **Ne oldu:** Claude'un yazdığı `nutrition.py` (#49), NaN ve sonsuz değerleri geçerli girdi
+  sayıyordu. Kullandığı `value <= 0` kontrolü NaN'ı yakalamıyordu.
+- **Neden sorun:** Kilo NaN girildiğinde hata verilmiyor, enerji planının tüm değerleri `nan`
+  çıkıyordu. İlk yazılan testlerin hepsi geçtiği için hata görünmüyordu.
+- **Müdahale:** Hata, uç durum testleri yazılırken ortaya çıktı (#56). O görevde `nutrition.py`'nin
+  değiştirilmemesini istediğim için Claude kodu düzeltmeden durumu bana raporladı. Ayrı bir dalda
+  `math.isfinite` kontrolü ve 9 test eklendi (#57).
+- **Ders:** YZ'nin yazdığı kod testleri geçse bile, uç durumlar test edilmeden güvenilir değil.
+
+### 6. Ödev şablonuna uymayan başlıklar: mimari doküman — Beyza (K2)
+
+- **Ne oldu:** Claude mimari dokümanı yazarken bölüm başlıklarını kendi kararıyla numaralandırdı
+  ("1. Sistem Genel Bakış", "6. Mimari Kararlar").
+- **Neden sorun:** Ödev, otomatik değerlendirme için başlıkları birebir istiyordu: "Sistem
+  Mimarisi", "Veritabanı Şeması (ERD)", "API Özeti", "Mimari Kararlar (ADR)". Fark edilmeseydi
+  bu bölümler değerlendirmede bulunamayabilirdi.
+- **Müdahale:** Dokümanı ödev dosyasıyla karşılaştırınca fark ettim; başlıkları ve bölüm sırasını
+  şablona göre düzelttirdim (#53).
+- **Ders:** Birebir uyulması gereken bir şablon varsa çıktıyı ödev dosyasıyla karşılaştırmak
+  gerekiyor.
 
 <!--
 Ekip için kalıp — kopyalayıp kendi bölümüne yapıştır:
